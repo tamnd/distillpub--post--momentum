@@ -18,6 +18,7 @@
   ]
 }</script>
 </d-front-matter>
+<link href="thumbnail.jpg" rel="icon" type="image/jpeg"/>
 <link href="assets/widgets.css" rel="stylesheet" type="text/css"/>
 <!-- Required -->
 <script src="assets/lib/lib.js"></script>
@@ -200,7 +201,7 @@
 <p>Mô hình này có thể xem như xấp xỉ bậc hai cục bộ của một hàm phức tạp hơn. Ma trận độ cong có thể là Hessian, Fisher information, hoặc một mô hình khác của hình học bài toán.</p>
 <figure id="milestones_gd" style="position:relative; width:920px; height:360px">
 <figcaption style="position:absolute; text-align:left; width:380px; height:80px">
-      Optimization can be seen as combination of several component problems, shown here as <svg style="position:relative; top:2px; width:3px; height:14px; background:#fde0dd"></svg> 1 <svg style="position:relative; top:2px; width:3px; height:14px; background:#fa9fb5"></svg> 2 <svg style="position:relative; top:2px; width:3px; height:14px; background:#c51b8a"></svg> 3 with eigenvalues <svg style="position:relative; top:2px; width:3px; height:14px; background:#fde0dd"></svg> <d-math>\lambda_1=0.01</d-math>, <svg style="position:relative; top:2px; width:3px; height:14px; background:#fa9fb5"></svg> <d-math>\lambda_2=0.1</d-math>, and <svg style="position:relative; top:2px; width:3px; height:14px; background:#c51b8a"></svg> <d-math>\lambda_3=1</d-math> respectively.
+      Có thể xem tối ưu hóa như tổng hợp của nhiều bài toán thành phần, ở đây là <svg style="position:relative; top:2px; width:3px; height:14px; background:#fde0dd"></svg> 1 <svg style="position:relative; top:2px; width:3px; height:14px; background:#fa9fb5"></svg> 2 <svg style="position:relative; top:2px; width:3px; height:14px; background:#c51b8a"></svg> 3 với các trị riêng tương ứng <svg style="position:relative; top:2px; width:3px; height:14px; background:#fde0dd"></svg> <d-math>\lambda_1=0.01</d-math>, <svg style="position:relative; top:2px; width:3px; height:14px; background:#fa9fb5"></svg> <d-math>\lambda_2=0.1</d-math>, và <svg style="position:relative; top:2px; width:3px; height:14px; background:#c51b8a"></svg> <d-math>\lambda_3=1</d-math>.
     </figcaption>
 <div id="sliderStep" style="position:absolute; top: -16px; left:450px; width:250px; height:100px;">
 <div class="figtext" id="stepSizeMilestones" style="position:absolute; left:15px; top:15px">Cỡ bước</div>
@@ -505,10 +506,10 @@
 <div id="momentumCanvas" style="position:absolute; left:45px"></div>
 <div id="momentumAnnotation" style="position:absolute; width: 204px; height: 80px; left: 630px; top: 20px;"></div>
 <div class="figtext" style="position:absolute; width: 204px; height: 80px; left: 643px; top: 10px;">
-          Convergence Rate
+          Tốc độ hội tụ
         </div>
 <figcaption style="position:absolute; width: 204px; height: 80px; left: 645px; top: 86px;">
-        A plot of <d-math>\max\{|\sigma_1|, |\sigma_2|\}</d-math> reveals distinct regions, each with its own style of convergence.
+        Đồ thị của <d-math>\max\{|\sigma_1|, |\sigma_2|\}</d-math> cho thấy nhiều vùng tham số riêng biệt, mỗi vùng có một kiểu hội tụ khác nhau.
         </figcaption>
 </div>
 <div id="taxonomy"></div>
@@ -595,16 +596,16 @@
 <d-math block="">\lambda_{i}x_{i}^{k}</d-math>
 </span>
 <figcaption style="position:absolute;left:410px;top: 60px;width:150px;">
-        and perturbed by an external force field
+        và bị nhiễu bởi một trường lực bên ngoài
       </figcaption>
 <figcaption style="position:absolute;left:0px;top: 60px;width:100px;">
-        We can think of <d-math>-y_i^k</d-math> as <b>velocity</b>
+        Có thể xem <d-math>-y_i^k</d-math> như <b>vận tốc</b>
 </figcaption>
 <span style="position:absolute; left:200px; top:0px">
 <d-math block="">\beta y_{i}^{k}</d-math>
 </span>
 <figcaption style="position:absolute;left:200px;top: 60px;width:130px;">
-        which is dampened at each step
+        được làm suy giảm ở mỗi bước
       </figcaption>
 <span style="position:absolute;left: 0px;top: 100px;">
 <d-math block="">x_i^{k+1}</d-math>
@@ -616,10 +617,10 @@
 <d-math block="">x_i^k - \alpha y_i^{k+1}</d-math>
 </span>
 <figcaption style="position:absolute;left:0px;top:155px;width:120px;">
-        And <d-math>x</d-math> is our particle's <b>position</b>
+        Còn <d-math>x</d-math> là <b>vị trí</b> của hạt
 </figcaption>
 <figcaption style="position:absolute;left:200px;top: 155px;width:280px;">
-        which is moved at each step by a small amount in the direction of the velocity <d-math>y^{k+1}_i</d-math>.
+        và ở mỗi bước nó dịch chuyển một lượng nhỏ theo hướng vận tốc <d-math>y^{k+1}_i</d-math>.
       </figcaption>
 </d-figure>
 </figure>
@@ -738,7 +739,7 @@
 <d-math block="">\qquad  \frac{1}{2} \sum_{i\in D} (w_i - 1)^2 </d-math>
 </span>
 <figcaption style="position:absolute; left:140px; top:100px; width:130px">
-    The <b>colorizer</b> pulls distinguished pixels towards 1
+    <b>Bộ tô màu</b> kéo các pixel được đánh dấu về 1
     </figcaption>
 <span style="position:absolute; left:310px; top:10px">
 <d-math block="">+</d-math>
@@ -747,7 +748,7 @@
 <d-math block="">\frac{1}{2} \sum_{i,j\in E} (w_i - w_j)^2.</d-math>
 </span>
 <figcaption style="position:absolute; left:353px; top:100px; width:150px">
-    The <b>smoother</b> spreads out the color
+    <b>Bộ làm mượt</b> lan truyền màu ra xung quanh
     </figcaption>
 </div>
 </figure>
@@ -755,7 +756,7 @@
 <figure>
 <d-figure id="flow" style="position: relative;display: block;margin-left: auto;margin-right: auto;width: 920px;height: 705px;">
 <figcaption style="left:790px; top:430px; position:absolute; width:130px">
-          The eigenvectors of the colorization problem form a generalized Fourier basis for <d-math>R^n</d-math>. The smallest eigenvalues have low frequencies, hence gradient descent corrects high frequency errors well but not low frequency ones.
+          Các vector riêng của bài toán tô màu tạo thành một cơ sở Fourier tổng quát cho <d-math>R^n</d-math>. Trị riêng nhỏ ứng với tần số thấp, nên gradient descent sửa tốt lỗi tần số cao nhưng chậm với lỗi tần số thấp.
       </figcaption>
 </d-figure>
 </figure>
@@ -768,7 +769,7 @@
         .defer(d3.json, "assets/data/Uval.json")
         .await(function(error, FlowSigma, M, FlowU) {
           if (error) {
-            console.error("Error loading data files");
+            console.error("Lỗi loading data files");
           } else {
             var reset = renderFlowWidget(d3.select("#flow"), FlowSigma, M, FlowU)
             // Swoopy Annotator
@@ -797,7 +798,7 @@
 <d-math block="">\text{minimize}</d-math>
 </span>
 <figcaption style="position:absolute; left:130px; top:90px; width:140px;">
-  The <b>smoother</b>'s quadratic form is the <b>Graph Laplacian</b>
+  Dạng bậc hai của <b>bộ làm mượt</b> là <b>Laplacian đồ thị</b>
 </figcaption>
 <span style="position:absolute; left:310px; top:0px">
 <d-math block="">\frac{1}{2}\sum_{i\in D}\left(x^{T}e_{i}e_{i}^{T}x-e_{i}^{T}x\right)</d-math>
@@ -809,7 +810,7 @@
 <d-math block="">\frac{1}{2}x^{T}L_{G}x</d-math>
 </span>
 <figcaption style="position:absolute; left: 310px; top: 90px;width:250px;">
-  And the colorizer is a small low rank correction with a linear term. <d-math>e_i</d-math> is the <d-math>i^{th}</d-math> unit vector.
+  Còn bộ tô màu là một hiệu chỉnh hạng thấp nhỏ kèm một hạng tuyến tính. <d-math>e_i</d-math> là vector đơn vị thứ <d-math>i</d-math>.
   </figcaption>
 </div>
 </figure>
@@ -851,7 +852,7 @@
 <d-math block="">=</d-math>
 </span>
 <figcaption style="position:absolute; left:105px; top:90px; width:120px;">
-  with a colorizer of one node
+  với một bộ tô màu tại một nút
   </figcaption>
 <span style="position:absolute; left:105px; top:0px">
 <d-math block="">\frac{1}{2}\left(w_{1}-1\right)^{2}</d-math>
@@ -863,7 +864,7 @@
 <d-math block="">\frac{1}{2}\sum_{i=1}^{n}(w_{i}-w_{i+1})^{2}</d-math>
 </span>
 <figcaption style="position:absolute; left: 275px; top:90px;width:210px;">
-  strong couplings of adjacent nodes in the path,
+  các liên kết mạnh giữa những nút kề nhau trên đường,
   </figcaption>
 <span style="position:absolute; left:475px; top:6px">
 <d-math block="">+</d-math>
@@ -872,7 +873,7 @@
 <d-math block="">\frac{2}{\kappa-1}\|w\|^{2}.</d-math>
 </span>
 <figcaption style="position:absolute; left:505px; top:90px;width:150px;">
-  and a small regularization term.
+  và một hạng chính quy hóa nhỏ.
   </figcaption>
 </div>
 </figure>
@@ -887,9 +888,9 @@
 <figcaption style="width:160px; position:absolute; left:670px; top:90px">Tam giác này là vùng chết: các phần tử lặp vẫn bằng 0 bất kể tham số.</figcaption>
 <figcaption style="width:160px; position:absolute; left:670px; top:310px">Phần còn lại là nón ảnh hưởng của vòng lặp; momentum hoạt động tốt với tham số tối ưu.</figcaption>
 <div id="iterates" style="position:absolute; top:60px; left:0"></div>
-<div class="figtext" style="position:absolute; top:-2px; width:300px; left:452px; height:100px">Error</div>
+<div class="figtext" style="position:absolute; top:-2px; width:300px; left:452px; height:100px">Lỗi</div>
 <div id="rosen_colorbar1" style="position:absolute; top:0px; width:300px; left:440px; height:100px"></div>
-<div class="figtext" style="position:absolute; top:-2px; width:300px; left:232px; height:100px">Weights</div>
+<div class="figtext" style="position:absolute; top:-2px; width:300px; left:232px; height:100px">Trọng số</div>
 <div id="rosen_colorbar2" style="position:absolute; top:0px; width:300px; left:220px; height:100px"></div>
 </div>
 </d-figure>
@@ -1056,7 +1057,7 @@
 <d-math block="">\text{error}(w).</d-math>
 </span>
 <figcaption style="position:absolute; left:230px; top:70px;width:300px;">
-  and an approximation error. <br/>If the estimator is unbiased e.g. <d-math>\mathbf{E}[\text{error}(w)] = 0</d-math>
+  và sai số xấp xỉ. <br/>Nếu bộ ước lượng không chệch, ví dụ <d-math>\mathbf{E}[\text{error}(w)] = 0</d-math>
 </figcaption>
 </div>
 </figure>
@@ -1070,7 +1071,7 @@
   \end{array}\right)</d-math>
 </span>
 <figcaption style="position:absolute; left:00px; top:95px; width:120px;">
-  the noisy iterates are a sum of
+  các vòng lặp có nhiễu là tổng của
   </figcaption>
 <span style="position:absolute; left:120px; top:10px">
 <d-math block="">=</d-math>
@@ -1082,7 +1083,7 @@
   \end{array}\right)</d-math>
 </span>
 <figcaption style="position:absolute; left:170px; top:95px;width:200px;">
-  the noiseless, deterministic iterates and
+  các vòng lặp tất định không nhiễu và
   </figcaption>
 <span style="position:absolute; left:320px; top:10px">
 <d-math block="">+</d-math>
@@ -1094,7 +1095,7 @@
 \end{array}\right)</d-math>
 </span>
 <figcaption style="position:absolute; left:375px; top:95px;width:200px;">
-  a decaying sum of the errors, where <d-math>\epsilon^k = Q \cdot \text{error}(w^k)</d-math>.
+  một tổng sai số suy giảm, trong đó <d-math>\epsilon^k = Q \cdot \text{error}(w^k)</d-math>.
   </figcaption>
 </div>
 </figure>
@@ -1140,13 +1141,20 @@
 (function localizeGeneratedDistillLabels() {
   var labels = {
     'AUTHORS': 'TÁC GIẢ',
+    'Authors': 'TÁC GIẢ',
     'AFFILIATIONS': 'ĐƠN VỊ',
+    'Affiliations': 'ĐƠN VỊ',
     'PUBLISHED': 'XUẤT BẢN',
+    'Published': 'XUẤT BẢN',
     'Not published yet.': 'Chưa xuất bản.',
     'DOI': 'DOI',
     'No DOI yet.': 'Chưa có DOI.'
   };
   function apply() {
+    document.querySelectorAll('d-byline h3').forEach(function(label) {
+      var value = label.textContent.trim();
+      if (labels[value]) label.textContent = labels[value];
+    });
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     var node;
     while ((node = walker.nextNode())) {
@@ -1165,13 +1173,13 @@
 <d-acknowledgements>
 <h3>Lời Cảm Ơn</h3>
 <p>
-    I am deeply indebted to the editorial contributions of Shan Carter and Chris Olah, without which this article would be greatly impoverished. Shan Carter provided complete redesigns of many of my original interactive widgets, a visual coherence for all the figures, and valuable optimizations to the page's performance. Chris Olah provided impeccable editorial feedback at all levels of detail and abstraction - from the structure of the content, to the alignment of equations.
+    Tôi mang ơn sâu sắc những đóng góp biên tập của Shan Carter và Chris Olah; nếu thiếu họ, bài viết này sẽ nghèo nàn hơn rất nhiều. Shan Carter thiết kế lại trọn vẹn nhiều widget tương tác ban đầu, tạo sự nhất quán thị giác cho các hình, và tối ưu hiệu năng trang. Chris Olah đưa ra phản hồi biên tập sắc bén ở mọi tầng chi tiết và trừu tượng, từ cấu trúc nội dung đến cách căn chỉnh phương trình.
     </p>
 <p>
-    I am also grateful to Michael Nielsen for providing the title of this article, which really tied the article together. Marcos Ginestra provided editorial input for the earliest drafts of this article, and spiritual encouragement when I needed it the most. And my gratitude extends to my reviewers, Matt Hoffman and Anonymous Reviewer B for their astute observations and criticism. I would like to thank Reviewer B, in particular, for pointing out two non-trivial errors in the original manuscript (discussion <a href="https://github.com/distillpub/post--momentum/issues/34">here</a>). The contour plotting library for the hero visualization is the joint work of Ben Frederickson, Jeff Heer and Mike Bostock.
+    Tôi cũng biết ơn Michael Nielsen vì đã gợi ý tiêu đề, giúp toàn bộ bài viết gắn kết hơn. Marcos Ginestra góp ý cho những bản thảo đầu tiên và động viên tôi đúng lúc cần nhất. Tôi cũng cảm ơn các phản biện, Matt Hoffman và Anonymous Reviewer B, vì những nhận xét sắc sảo. Đặc biệt, Reviewer B đã chỉ ra hai lỗi không tầm thường trong bản thảo ban đầu (thảo luận <a href="https://github.com/distillpub/post--momentum/issues/34">ở đây</a>). Thư viện vẽ đường đồng mức cho hình mở đầu là công trình chung của Ben Frederickson, Jeff Heer và Mike Bostock.
     </p>
 <p>
-    Many thanks to the numerous pull requests and issues filed on github. Thanks in particular, to Osemwaro Pedro for spotting an off by one error in one of the equations. And also to Dan Schmidt who did an editing pass over the whole project, correcting numerous typographical and grammatical errors.
+    Xin cảm ơn nhiều pull request và issue trên GitHub. Đặc biệt cảm ơn Osemwaro Pedro đã phát hiện một lỗi lệch một đơn vị trong một phương trình, và Dan Schmidt đã rà soát toàn bộ dự án, sửa nhiều lỗi chính tả và ngữ pháp.
     </p>
 <h3>Thảo Luận Và Phản Biện</h3>
 <p>
