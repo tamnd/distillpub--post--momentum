@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1080" name="viewport"/>
+<script src="https://distill.pub/template.v2.js"></script>
+<d-front-matter>
+<script type="text/json">{
+  "title": "Vì Sao Momentum Thực Sự Hiệu Quả",
+  "description": "Momentum không chỉ là một quả bóng lăn xuống đồi. Trên mô hình bậc hai, ta có thể thấy rõ khi nào nó tăng tốc, khi nào nó dao động, và vì sao nó đạt được tốc độ hội tụ tốt hơn gradient descent.",
+  "authors": [
+    {
+      "author": "Gabriel Goh",
+      "authorURL": "http://gabgoh.github.io",
+      "affiliation": "UC Davis",
+      "affiliationURL": "http://math.ucdavis.edu"
+    }
+  ]
+}</script>
+</d-front-matter>
+<link href="assets/widgets.css" rel="stylesheet" type="text/css"/>
+<!-- Required -->
+<script src="assets/lib/lib.js"></script>
+<script src="assets/utils.js"></script>
+</head>
+<svg style="display: none;">
+<g id="pointerThingy">
+<circle cx="0" cy="0" fill="none" r="14" stroke="#FF6C00" stroke-linecap="round"></circle>
+<circle cx="0" cy="0" fill="#FF6C00" r="11"></circle>
+<path d="M-3.2-1.3c0-0.1,0-0.2,0-0.3c0-0.1,0-0.2,0-0.3c-0.6,0-1.2,0-1.8,0c0,0.6,0,1.2,0,1.8
+      c0.2,0,0.4,0,0.6,0c0-0.4,0-0.8,0-1.2c0,0,0.1,0,0.1,0c0.3,0,0.5,0,0.8,0C-3.4-1.3-3.3-1.3-3.2-1.3c0,0.2,0,0.4,0,0.6
+      c0.2,0,0.4,0,0.6,0c0,0.2,0,0.4,0,0.6c0.2,0,0.4,0,0.6,0c0,0,0,0,0-0.1c0-1.6,0-3.2,0-4.8c0-0.6,0-1.2,0-1.8c0,0,0,0,0.1,0
+      c0.3,0,0.7,0,1,0c0.1,0,0.1,0,0.2,0c0-0.2,0-0.4,0-0.6c-0.4,0-0.8,0-1.2,0C-2-7.2-2-7-2-6.8c0,0,0,0-0.1,0c-0.2,0-0.3,0-0.5,0
+      c0,0,0,0-0.1,0c0,1.8,0,3.6,0,5.5c-0.2,0-0.3,0-0.4,0C-3.1-1.3-3.2-1.3-3.2-1.3z M1.1-3.7C1-3.8,1-3.8,1.1-3.7C1-4,1-4.1,1-4.3
+      c0,0,0,0,0-0.1c-0.4,0-0.8,0-1.2,0c0-0.8,0-1.6,0-2.4c-0.2,0-0.4,0-0.6,0c0,1.8,0,3.6,0,5.5c0.2,0,0.4,0,0.6,0c0-0.8,0-1.6,0-2.4
+      c0,0,0.1,0,0.1,0C0.3-3.7,0.6-3.7,1.1-3.7C1-3.7,1-3.7,1.1-3.7C1.1-3.7,1-3.7,1.1-3.7c0,0.8,0,1.6,0,2.3c0,0,0,0.1,0,0.1
+      c0.2,0,0.4,0,0.6,0c0-0.6,0-1.2,0-1.8c0.4,0,0.8,0,1.2,0c0,0.8,0,1.6,0,2.4c0.2,0,0.4,0,0.6,0c0-0.6,0-1.2,0-1.8c0.2,0,0.4,0,0.6,0
+      c0,0,0,0,0,0.1c0,0.1,0,0.3,0,0.4c0,0,0,0.1,0,0.1c0.2,0,0.4,0,0.5,0c0,0,0.1,0,0.1,0.1c0,0.2,0,0.5,0,0.7c0,1.1,0,2.3,0,3.4
+      c0,0,0,0,0,0.1c-0.2,0-0.4,0-0.6,0c0,0,0,0,0,0c0,0.6,0,1.1,0,1.7c0,0,0,0,0,0.1c-0.2,0-0.4,0-0.6,0c0,0.4,0,0.8,0,1.2
+      c-1.6,0-3.2,0-4.9,0c0-0.4,0-0.8,0-1.2c-0.2,0-0.4,0-0.6,0C-2,3.8-2,3.4-2,3c-0.2,0-0.4,0-0.6,0c0,0.4,0,0.8,0,1.2
+      c0.2,0,0.4,0,0.6,0C-2,4.8-2,5.4-2,6c2,0,4.1,0,6.1,0c0-0.1,0-0.2,0-0.3c0-0.5,0-0.9,0-1.4c0-0.1,0-0.1,0-0.2c0.2,0,0.4,0,0.5,0
+      c0.1,0,0.1,0,0.1-0.1c0-0.4,0-0.9,0-1.3c0-0.1,0-0.3,0-0.4c0.1,0,0.2,0,0.3,0c0.1,0,0.2,0,0.3,0c0-1.4,0-2.8,0-4.3
+      c-0.2,0-0.4,0-0.6,0c0-0.2,0-0.4,0-0.6c-0.2,0-0.4,0-0.6,0c0-0.2,0-0.4,0-0.6c-0.4,0-0.8,0-1.2,0c0-0.2,0-0.4,0-0.6
+      c-0.1,0-0.2,0-0.3,0c-0.4,0-0.9,0-1.3,0C1.2-3.7,1.1-3.7,1.1-3.7z M-3.2,1.8c0,0.4,0,0.8,0,1.2c0.2,0,0.4,0,0.5,0
+      c0.1,0,0.1,0,0.1-0.1c0-0.3,0-0.6,0-1c0-0.1,0-0.1,0-0.2C-2.8,1.8-3,1.8-3.2,1.8c0-0.4,0-0.8,0-1.2c-0.2,0-0.4,0-0.6,0
+      c0-0.2,0-0.4,0-0.6c-0.2,0-0.4,0-0.6,0c0,0.2,0,0.4,0,0.6c0.2,0,0.4,0,0.6,0c0,0,0,0,0,0.1c0,0.1,0,0.3,0,0.4c0,0.2,0,0.5,0,0.7
+      c0,0,0,0.1,0.1,0.1c0.1,0,0.2,0,0.3,0C-3.4,1.8-3.3,1.8-3.2,1.8z" fill="#FFFFFF" id="XMLID_173_"></path>
+<path d="M4.1,4.2C4.1,4.2,4.1,4.2,4.1,4.2c0-0.6,0-1.2,0-1.8c0,0,0,0,0,0c0.2,0,0.4,0,0.6,0
+      c0,0,0-0.1,0-0.1c0-1.1,0-2.3,0-3.4c0-0.2,0-0.5,0-0.7c0,0,0-0.1-0.1-0.1c-0.2,0-0.4,0-0.5,0c0,0,0-0.1,0-0.1c0-0.1,0-0.3,0-0.4
+      c0,0,0-0.1,0-0.1c-0.2,0-0.4,0-0.6,0c0,0.6,0,1.2,0,1.8c-0.2,0-0.4,0-0.6,0c0-0.8,0-1.6,0-2.4c-0.4,0-0.8,0-1.2,0
+      c0,0.6,0,1.2,0,1.8c-0.2,0-0.4,0-0.6,0c0,0,0-0.1,0-0.1c0-0.7,0-1.5,0-2.2c0,0,0-0.1,0-0.1l0,0c0.1,0,0.2,0,0.2,0
+      c0.4,0,0.9,0,1.3,0c0.1,0,0.2,0,0.3,0c0,0.2,0,0.4,0,0.6c0.4,0,0.8,0,1.2,0c0,0.2,0,0.4,0,0.6c0.2,0,0.4,0,0.6,0c0,0.2,0,0.4,0,0.6
+      c0.2,0,0.4,0,0.6,0c0,1.4,0,2.8,0,4.3c-0.1,0-0.2,0-0.3,0c-0.1,0-0.2,0-0.3,0c0,0.1,0,0.3,0,0.4c0,0.4,0,0.9,0,1.3
+      c0,0.1,0,0.1-0.1,0.1C4.5,4.2,4.3,4.2,4.1,4.2L4.1,4.2z" fill="#FFFFFF" id="XMLID_172_"></path>
+<path d="M4.1,4.2c0,0.1,0,0.1,0,0.2c0,0.5,0,0.9,0,1.4c0,0.1,0,0.2,0,0.3C2.1,6,0,6-2,6
+      c0-0.6,0-1.2,0-1.8c-0.2,0-0.4,0-0.6,0c0-0.4,0-0.8,0-1.2C-2.4,3-2.2,3-2,3c0,0.4,0,0.8,0,1.2c0.2,0,0.4,0,0.6,0c0,0.4,0,0.8,0,1.2
+      c1.6,0,3.2,0,4.9,0c0-0.4,0-0.8,0-1.2C3.7,4.2,3.9,4.2,4.1,4.2L4.1,4.2z" fill="#FFFFFF" id="XMLID_171_"></path>
+<path d="M-2-6.8c0,0.6,0,1.2,0,1.8c0,1.6,0,3.2,0,4.8c0,0,0,0,0,0.1c-0.2,0-0.4,0-0.6,0
+      c0-0.2,0-0.4,0-0.6c-0.2,0-0.4,0-0.6,0c0-0.2,0-0.4,0-0.6l0,0c0.1,0,0.1,0,0.2,0c0.1,0,0.3,0,0.4,0c0-1.8,0-3.6,0-5.5
+      c0,0,0.1,0,0.1,0C-2.4-6.8-2.2-6.8-2-6.8C-2.1-6.8-2-6.8-2-6.8L-2-6.8z" fill="#FFFFFF" id="XMLID_170_"></path>
+<path d="M1.1-3.7C1-3.7,1-3.7,1.1-3.7c-0.4,0-0.8,0-1.2,0c0,0,0,0-0.1,0c0,0.8,0,1.6,0,2.4
+      c-0.2,0-0.4,0-0.6,0c0-1.8,0-3.6,0-5.5c0.2,0,0.4,0,0.6,0c0,0.8,0,1.6,0,2.4c0.4,0,0.8,0,1.2,0c0,0,0,0.1,0,0.1C1-4.1,1-4,1.1-3.7
+      C1-3.8,1-3.8,1.1-3.7L1.1-3.7z" fill="#FFFFFF" id="XMLID_169_"></path>
+<path d="M-3.2,1.8c-0.1,0-0.2,0-0.3,0c-0.1,0-0.2,0-0.3,0c0,0-0.1,0-0.1-0.1c0-0.2,0-0.5,0-0.7
+      c0-0.1,0-0.3,0-0.4c0,0,0,0,0-0.1c-0.2,0-0.4,0-0.6,0c0-0.2,0-0.4,0-0.6c0.2,0,0.4,0,0.6,0c0,0.2,0,0.4,0,0.6c0.2,0,0.4,0,0.6,0
+      C-3.2,0.9-3.2,1.3-3.2,1.8c0.2,0,0.4,0,0.6,0c0,0.1,0,0.1,0,0.2c0,0.3,0,0.6,0,1C-2.6,3-2.7,3-2.7,3c-0.2,0-0.3,0-0.5,0
+      C-3.2,2.6-3.2,2.2-3.2,1.8z" fill="#FFFFFF" id="XMLID_168_"></path>
+<path d="M-3.2-1.3c-0.1,0-0.2,0-0.3,0c-0.3,0-0.5,0-0.8,0c0,0,0,0-0.1,0c0,0.4,0,0.8,0,1.2
+      c-0.2,0-0.4,0-0.6,0c0-0.6,0-1.2,0-1.8c0.6,0,1.2,0,1.8,0c0,0.1,0,0.2,0,0.3C-3.2-1.5-3.2-1.4-3.2-1.3L-3.2-1.3z" fill="#FFFFFF" id="XMLID_167_"></path>
+<path d="M-2-6.8C-2-7-2-7.2-2-7.4c0.4,0,0.8,0,1.2,0c0,0.2,0,0.4,0,0.6c-0.1,0-0.1,0-0.2,0
+      C-1.3-6.8-1.6-6.8-2-6.8C-2-6.8-2-6.8-2-6.8L-2-6.8z" fill="#FFFFFF" id="XMLID_166_"></path>
+</g>
+</svg>
+<d-article>
+<d-title>
+<h1>Vì Sao Momentum Thực Sự Hiệu Quả</h1>
+<figure style="position:relative;">
+<d-figure id="banana" style="height: 300px;position:relative; border: 1px solid rgba(0, 0, 0, 0.2);"></d-figure>
+</figure>
+<h2 style="grid-column: margin-left / body;">Ta thường nghĩ momentum chỉ làm giảm dao động và tăng tốc hội tụ. Nhưng trên mô hình bậc hai, nó còn mở rộng miền cỡ bước, tự tạo dao động, và chạm tới những giới hạn sâu của tối ưu hóa bậc nhất.</h2>
+<div style="grid-column: body / page;margin-right: -18px;">
+<div id="sliderBeta" style="float: right;width: 230px; height: 65px;margin-bottom: 20px;">
+<text class="figtext" style="top: -5px; left: 18px; position: relative;">Momentum β = 0.99</text>
+</div>
+<div id="sliderAlpha" style="float: right;width:230px; height: 65px;">
+<text class="figtext" style="top: -5px; left: 18px; position: relative;">Cỡ bước α = 0.02</text>
+</div>
+</div>
+</d-title>
+<d-byline></d-byline>
+<script src="assets/lib/contour_plot.js"></script>
+<script src="assets/iterates.js"></script>
+<script>
+    document.querySelector("#banana").addEventListener("ready", () => {
+      // Render Foreground
+      var iterControl = genIterDiagram(bananaf, [1,1/3], [[-2,2],[2/3 + 0.4,-2/3 + 0.4]])
+                        .alpha(0.003)
+                        .beta(0)
+                        (d3.select("#banana").style("position","relative"))
+
+      var iterChange = iterControl.control
+      var getw0 = iterControl.w0
+
+      var StepRange = d3.scaleLinear().domain([0,100]).range([0,0.0062])
+      var MomentumRange = d3.scaleLinear().domain([0,100]).range([0,0.98])
+
+      var update = function (i,j) { iterChange(i, 0, getw0()) }
+
+      var slidera = sliderGen([230, 40])
+                  .ticks([0,0.003,0.006])
+                  .ticktitles( function(d,i) { return ["0", "0.003", "0.006"][i]})
+                  .change( function (i) {
+                    d3.select("#sliderAlpha").selectAll(".figtext").html("Cỡ bước α = " + getalpha().toPrecision(2) )
+                    iterChange(getalpha(), getbeta(), getw0() )
+                  } )
+                  .startxval(0.003)
+                  .cRadius(7)
+                  .shifty(-12)
+                  .margins(20,20)
+
+      var sliderb = sliderGen([230, 40])
+                  .ticks([0,0.5,0.99])
+                  .change( function (i) {
+                    d3.select("#sliderBeta").selectAll(".figtext").html("Momentum β = " + getbeta().toPrecision(2) )
+                    iterChange(getalpha(), getbeta(), getw0() )
+                  } )
+                  .cRadius(7)
+                  .shifty(-12)
+                  .startxval(0.74)
+                  .margins(20,20)
+
+      var getalpha = slidera( d3.select("#sliderAlpha")).xval
+      var getbeta  = sliderb( d3.select("#sliderBeta")).xval
+
+      iterChange(getalpha(), getbeta(), getw0() )
+    });
+  </script>
+<p>Một câu chuyện quen thuộc về momentum là thế này: gradient descent giống một người đi bộ xuống dốc, luôn chọn hướng dốc nhất nên tiến đều nhưng chậm. Momentum giống một quả bóng nặng lăn xuống cùng sườn đồi; quán tính làm đường đi mượt hơn, giúp nó băng qua các thung lũng hẹp, gờ nhỏ và vài cực tiểu cục bộ.</p>
+<p>Trực giác đó không sai, nhưng nó bỏ sót nhiều hiện tượng quan trọng. Momentum không chỉ “làm mượt dao động”. Nếu nhìn nó qua một mô hình phù hợp, ta có thể mô tả chính xác tốc độ hội tụ, miền ổn định và cách các dao động tự sinh ra.</p>
+<p>Mô hình phù hợp nhất để bắt đầu là hàm bậc hai lồi. Nó đủ đơn giản để giải bằng công thức đóng, nhưng vẫn đủ giàu để tái hiện động lực cục bộ của nhiều bài toán tối ưu thực tế. Sự cân bằng này cho ta một kính hiển vi tốt để quan sát thuật toán.</p>
+<!-- <hr> -->
+<p>Trước hết hãy xét gradient descent. Thuật toán rất đơn giản: khi tối ưu một hàm trơn, ta bước một bước nhỏ theo hướng ngược gradient.</p>
+<p>Nếu cỡ bước đủ nhỏ, mỗi vòng lặp đều cải thiện giá trị mục tiêu và cuối cùng hội tụ về một cực tiểu cục bộ. Với vài giả thiết yếu về độ cong, tốc độ hội tụ còn có dạng mũ.</p>
+<p>Nhưng tốc độ mũ trên giấy có thể rất chậm trong thực hành. Ban đầu loss giảm nhanh, rồi càng về sau càng ì ạch. Cảm giác quen thuộc là mô hình vẫn đang học, nhưng không còn tiến triển đáng kể.</p>
+<p>Thủ phạm thường là độ cong bệnh lý. Một số hướng trong không gian tham số dốc và hẹp, trong khi các hướng khác phẳng và dài. Gradient descent khi đó hoặc bật qua lại giữa hai vách, hoặc bò từng bước nhỏ về nghiệm.</p>
+<p>Momentum thay đổi gradient descent bằng cách thêm một bộ nhớ ngắn hạn. Thay vì chỉ dùng gradient hiện tại, ta tích lũy một vận tốc đã được làm suy giảm rồi cập nhật tham số theo vận tốc đó.</p>
+<p>Khi hệ số momentum bằng 0, ta quay lại gradient descent. Khi hệ số này gần 1, các bước lặp thường lấy lại được tốc độ và sự quả quyết đã mất trong các thung lũng hẹp.</p>
+<p>Các nhà tối ưu hóa gọi hiện tượng này là tăng tốc.</p>
+<!-- <hr> -->
+<h2>Bước Đầu: Gradient Descent</h2>
+<p>Thoạt nhìn, momentum có vẻ chỉ là một mẹo kỹ thuật để né những hành vi khó chịu của gradient descent. Thực ra ngược lại: gradient descent mới là trường hợp thô sơ. Trên nhiều lớp hàm, momentum đem lại cải thiện bậc hai về tốc độ, một mức tăng đáng để nhìn nghiêm túc.</p>
+<p>Còn sâu hơn nữa, các cận dưới kiểu Nesterov cho thấy trong một nghĩa hẹp nhưng chính xác, các phương pháp tăng tốc là tối ưu. Điều đó không có nghĩa momentum luôn tốt nhất, nhưng nó sở hữu cấu trúc toán học rất đặc biệt.</p>
+<figure id="change_of_variables" style="width:750px; height:340px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<d-figure id="mom1" style="width:340px; height:340px; position:absolute; left:0; top:0; border: 1px solid rgba(0, 0, 0, 0.2);"></d-figure>
+<d-figure id="mom2" style="width:340px; height:340px; position:absolute; left:360px; top:0px; border: 1px solid rgba(0, 0, 0, 0.2);"></d-figure>
+</figure>
+<script>
+    document.querySelector("#mom1").addEventListener("ready", () => {
+      var U = givens(Math.PI/4);
+      var Ut = numeric.transpose(U);
+
+      var left = d3.select("#mom1")
+      var c1 = genIterDiagram(quadf,  [0,0], [[-3,3],[-3,3]])
+        .width(340)
+        .height(340)
+        .iters(300)
+        .alpha(0.018)
+        .showSolution(false)
+        .pathWidth(1)
+        .circleRadius(1.5)
+        .pointerScale(0.8)
+        .showStartingPoint(false)
+        .drag(function() {
+          c2.control(c1.alpha(), c1.beta(), numeric.dot(U,c1.w0()));
+        })(left);
+
+      var right = d3.select("#mom2")
+      var c2 = genIterDiagram(eyef,  [0,0], [[-3,3],[-3,3]])
+        .width(340)
+        .height(340)
+        .iters(300)
+        .alpha(0.018)
+        .showSolution(false)
+        .pathWidth(1)
+        .circleRadius(1.5)
+        .pointerScale(0.8)
+        .showStartingPoint(false)
+        .drag(function() {
+          c1.control(c2.alpha(), c2.beta(), numeric.dot(Ut,c2.w0()));
+        })(right);
+
+      c2.control(0.018,0,[-2.5,1])
+      c1.control(0.018,0,numeric.dot(Ut,[-2.5,1]));
+    });
+
+  </script>
+<p>Ta bắt đầu với mô hình đơn giản nhất nhưng không tầm thường: hàm bậc hai lồi.</p>
+<h3>Phân Rã Lỗi</h3>
+<p>Giả sử ma trận độ cong đối xứng và khả nghịch. Khi đó nghiệm tối ưu được viết trực tiếp bằng nghịch đảo ma trận.</p>
+<p>Mô hình này có thể xem như xấp xỉ bậc hai cục bộ của một hàm phức tạp hơn. Ma trận độ cong có thể là Hessian, Fisher information, hoặc một mô hình khác của hình học bài toán.</p>
+<figure id="milestones_gd" style="position:relative; width:920px; height:360px">
+<figcaption style="position:absolute; text-align:left; width:380px; height:80px">
+      Optimization can be seen as combination of several component problems, shown here as <svg style="position:relative; top:2px; width:3px; height:14px; background:#fde0dd"></svg> 1 <svg style="position:relative; top:2px; width:3px; height:14px; background:#fa9fb5"></svg> 2 <svg style="position:relative; top:2px; width:3px; height:14px; background:#c51b8a"></svg> 3 with eigenvalues <svg style="position:relative; top:2px; width:3px; height:14px; background:#fde0dd"></svg> <d-math>\lambda_1=0.01</d-math>, <svg style="position:relative; top:2px; width:3px; height:14px; background:#fa9fb5"></svg> <d-math>\lambda_2=0.1</d-math>, and <svg style="position:relative; top:2px; width:3px; height:14px; background:#c51b8a"></svg> <d-math>\lambda_3=1</d-math> respectively.
+    </figcaption>
+<div id="sliderStep" style="position:absolute; top: -16px; left:450px; width:250px; height:100px;">
+<div class="figtext" id="stepSizeMilestones" style="position:absolute; left:15px; top:15px">Cỡ bước</div>
+<div class="figtext2" id="milestones_gd_optstep" style="position:absolute; font-size:11px; left:152px; top:18px; z-index:10; cursor: pointer">Cỡ bước tối ưu</div>
+<svg style="position:absolute; font-size:10px; left:224px; top:34px">
+<line marker-end="url(#arrowhead)" style="stroke: black; stroke-width: 1.5; visibility: visible;" x1="5" x2="5" y1="0" y2="10"></line>
+</svg>
+</div>
+<d-figure id="obj" style="height: 500px;"></d-figure>
+</figure>
+<script src="assets/milestones.js"></script>
+<script>
+    document.querySelector("#obj").addEventListener("ready", () => {
+      var graphDiv = d3.select("#obj")
+        .style("width",  920 + "px")
+        .style("height", 300 + "px")
+        .style("top", "90px")
+        .style("position", "relative")
+        .style("margin-left", "auto")
+        .style("margin-right", "auto")
+        .attr("width", 920)
+        .attr("height", 500)
+
+      var svg = graphDiv.append("svg")
+        .attr("width", 920)
+        .attr("height", 300)
+        .style("position","absolute");
+
+      var updateSliderGD = renderMilestones(svg, function() {});
+
+      var slidera = sliderGen([250, 80])
+        .ticks([0,1,200/(101),2])
+        .change( function (i) {
+          var html = '<d-math class="alpha-equals">\\alpha=</d-math><span style="font-weight: normal;">' + i.toPrecision(4) + "</span>";
+          d3.select("#stepSizeMilestones")
+          .html("Stepsize " + html )
+          updateSliderGD(i,0.000)
+        })
+        .ticktitles(function(d,i) { return [0,1,"",2][i] })
+        .startxval(200/(101))
+        .cRadius(7)
+        .shifty(-12)
+        .shifty(10)
+        .margins(20,20)(d3.select("#sliderStep"))
+
+      d3.select("#milestones_gd_optstep").on("click", slidera.init)
+
+      svg.append("text")
+        .attr("class", "katex morsd mathit")
+        .style("font-size", "19px")
+        .style("font-family","KaTeX_Math")
+        .attr("x", 105)
+        .attr("y", 50)
+        .attr("text-anchor", "end")
+        .attr("fill", "gray")
+        .html("f(w<tspan baseline-shift = \"super\" font-size = \"15\">k</tspan>) - f(w<tspan baseline-shift = \"super\" font-size = \"15\">*</tspan>)")
+
+      svg.append("text")
+        .style("font-size", "13px")
+        .attr("x", 0)
+        .attr("y", 80)
+        .attr("dy", 0)
+        .attr("transform", "translate(110,0)")
+        .attr("class", "caption")
+        .attr("text-anchor", "end")
+        .attr("fill", "gray")
+        .text("At the initial point, the error in each component is equal.");
+
+      svg.selectAll(".caption").call(wrap, 100);
+
+      svg.append("text")
+        .style("font-size", "13px")
+        .attr("x", 420)
+        .attr("y", 270)
+        .attr("dy", 0)
+        .attr("dx", -295)
+        .attr("text-anchor", "start")
+        .attr("fill", "gray")
+        .text("At the optimum, the rates of convergence of the largest and smallest eigenvalues equalize.");
+    });
+  </script>
+<h3>Chọn Cỡ Bước</h3>
+<p>Mẹo quan trọng là đổi sang cơ sở riêng của ma trận độ cong. Trong cơ sở này, mỗi chiều hoạt động độc lập, và gradient descent tách thành nhiều bài toán một chiều.</p>
+<p>Công thức đóng cho thấy lỗi ban đầu được phân rã theo từng vector riêng. Mỗi thành phần lỗi giảm theo một tốc độ riêng, phụ thuộc vào trị riêng tương ứng và cỡ bước.</p>
+<p>Những trị riêng lớn thường được sửa rất nhanh; những trị riêng nhỏ thì giảm chậm. Vì vậy quá trình tối ưu có thể nhìn như tổng của nhiều quá trình con, mỗi quá trình có đồng hồ riêng.</p>
+<!-- <hr> -->
+<h2>Ví Dụ: Hồi Quy Đa Thức</h2>
+<p>Điều kiện để hội tụ là mọi thành phần đều co lại. Từ đó ta có miền cỡ bước hợp lệ và có thể chọn cỡ bước tối ưu bằng cách cân bằng tốc độ của hướng nhanh nhất và chậm nhất.</p>
+<p>Tỉ số điều kiện của bài toán quyết định tốc độ tổng thể. Khi tỉ số này lớn, gradient descent bị kéo chậm bởi hướng khó nhất, dù nhiều hướng khác đã được sửa gần xong.</p>
+<figure id="poly0f" style="width:940px; height:200px">
+<d-figure id="poly0" style="width:940px; height:185px; position:absolute; top:20px"></d-figure>
+</figure>
+<script src="assets/eigensum.js"></script>
+<script>
+    document.querySelector("#poly0").addEventListener("ready", () => {
+
+      // Preprocess x, get eigendecomposition, etc
+      var x = [-0.6, -0.55,-0.5,-0.45,-0.4,0.4,0.45,0.5,0.55,0.6]
+      var D = vandermonde(x, 5)
+      var Eigs = eigSym(numeric.dot(numeric.transpose(D),D))
+      var U = Eigs.U
+      var lambda = Eigs.lambda
+
+      // Preprocess y
+      var b = [-3/2,-4/2,-5/2,-3/2,-2/2,1/2,2/2,3/2,2/2,1/2]
+      var Dtb = numeric.dot(b,D)
+      var sol = numeric.mul(numeric.dot(U, Dtb), lambda.map(inv))
+
+      var step = 1.8/lambda[0]
+      var iter = geniter(U, lambda, Dtb, step)
+
+      var eigensum = d3.select("#poly0")
+
+      var wi = [-2,-2,2,2,2,-2]
+
+      function refit(b) {
+        var Dtb = numeric.dot(b,D)
+        var sol = numeric.mul(numeric.dot(U, Dtb), lambda.map(inv))
+        var Utsol = numeric.dot(sol,U)
+        eigenControl.updateweights(Utsol)
+      }
+
+      var eigenControl = renderEigenPanel(eigensum, numeric.identity(6), x, b, wi, refit);
+
+      // Swoopy Annotator
+      var annotations = [
+        {
+          "x": 0,
+          "y": 0,
+          "path": "M 60,5 A 19.018 19.018 0 0 0 36,27",
+          "text": "scrub values",
+          "textOffset": [
+            64,
+            9
+          ]
+        }
+      ];
+      drawAnnotations(d3.select("#poly0f"), annotations);
+    });
+  </script>
+<p>Trong hồi quy đa thức, các thành phần riêng có diễn giải trực quan. Một số đặc trưng biểu diễn cấu trúc ổn định của dữ liệu, trong khi các đặc trưng khác giống nhiễu hoặc dao động bậc cao.</p>
+<p>Gradient descent vô tình đóng vai trò như một bộ lọc phổ: nó học những thành phần mạnh trước và chậm chạm với các thành phần yếu hơn. Vì thế dừng sớm có thể hoạt động giống một dạng chính quy hóa.</p>
+<figure>
+<d-figure id="poly1" style="width:940px; height:285px"></d-figure>
+</figure>
+<script>
+    document.querySelector("#poly1").addEventListener("ready", () => {
+      var inv = function(lambda) { return 1/lambda }
+      var scal = function(lambda) { return lambda < 1e-10 ? -100 : 1.5/Math.sqrt(lambda) }
+
+      // Preprocess x, get eigendecomposition, etc
+      var x = [-0.6, -0.55,-0.5,-0.45,-0.4,0.4,0.45,0.5,0.55,0.6]
+      var D = vandermonde(x, 5)
+      var Eigs = eigSym(numeric.dot(numeric.transpose(D),D))
+      var U = Eigs.U
+      var lambda = Eigs.lambda
+
+      // Preprocess y
+      var b = [-3/2,-4/2,-5/2,-3/2,-2/2,1/2,2/2,3/2,2/2,1/2]
+      var Dtb = numeric.dot(b,D)
+      var sol = numeric.mul(numeric.dot(U, Dtb), lambda.map(inv))
+
+      var step = 1.8/lambda[0]
+      var iter = geniter(U, lambda, Dtb, step)
+
+      var eigensum = d3.select("#poly1")
+
+      var wi = lambda.slice(0).map(scal)
+
+      function refit(b) {
+        var Dtb = numeric.dot(b,D)
+        var sol = numeric.mul(numeric.dot(U, Dtb), lambda.map(inv))
+        var Utsol = numeric.dot(sol,U)
+        eigenControl.updateweights(sol)
+      }
+
+      var eigenControl = renderEigenPanel(eigensum, U, x, b, wi, refit, true)
+
+      var annotate = eigensum
+
+      annotate.append("figcaption")
+        .style("width", 230 + "px")
+        .style("height", 150 + "px")
+        .style("left", "0px")
+        .style("position", "absolute")
+        .style("padding", "10px")
+        .html("The data comes in 2 clusters. The first 2 eigenfeatures capture variations between the clusters. ")
+
+      annotate.append("figcaption")
+        .style("width", 230 + "px")
+        .style("height", 150 + "px")
+        .style("left", "260px")
+        .style("position", "absolute")
+        .style("padding", "10px")
+        .html("Next there are smooth variations within clusters, peaks within clusters,")
+
+      annotate.append("figcaption")
+        .style("width", 230 + "px")
+        .style("height", 150 + "px")
+        .style("left", 530 + "px")
+        .style("position", "absolute")
+        .style("padding", "10px")
+        .html("and finally, jagged polynomials which differ wildly on neighboring points. ");
+
+      // Swoopy Annotator
+      var annotations = [
+        {
+          "x": 0,
+          "y": 0,
+          "path": "M 807,198 A 26.661 26.661 0 0 1 838,159",
+          "text": "drag points to fit data",
+          "textOffset": [
+            799,
+            214
+          ]
+        }
+      ];
+
+      drawAnnotations(eigensum, annotations)
+    });
+  </script>
+<p>So với Tikhonov regularization, dừng sớm không cần thêm tham số phạt sau khi đã chọn cỡ bước. Trong một lần chạy, ta đi qua cả một họ mô hình từ thiếu khớp đến quá khớp.</p>
+<p>Bây giờ quay lại momentum. Khi viết cập nhật trên hàm bậc hai và đổi sang cơ sở riêng, mỗi chiều lại tách rời, nhưng mỗi chiều không còn là một truy hồi bậc nhất. Nó trở thành một hệ bậc hai.</p>
+<figure>
+<d-figure id="poly2" style="width:940px; height:360px"></d-figure>
+</figure>
+<script>
+  document.querySelector("#poly2").addEventListener("ready", () => {
+    var inv = function(lambda) { return 1/lambda }
+    var scal = function(lambda) { return lambda < 1e-10 ? -100 : 1.5/Math.sqrt(lambda) }
+
+    // Preprocess x, get eigendecomposition, etc
+    var x = [-0.6, -0.55,-0.5,-0.45,-0.4,0.4,0.45,0.5,0.55,0.6]
+    var b = [-3/2,-4/2,-5/2,-3/2,-2/2,1/2,2/2,3/2,2/2,1/2]
+
+    var D = vandermonde(x, 5)
+    var Eigs = eigSym(numeric.dot(numeric.transpose(D),D))
+    var U = Eigs.U
+    var lambda = Eigs.lambda
+
+    // Preprocess y
+    var Dtb = numeric.dot(b,D)
+    var sol = numeric.mul(numeric.dot(U, Dtb), lambda.map(inv))
+
+    var step = 1.8/lambda[0]
+    var iter = geniter(U, lambda, Dtb, step)
+
+    var eigensum = d3.select("#poly2")
+
+    var wi = lambda.slice(0).map(scal)
+
+    function refit(b) {
+      var Dtb = numeric.dot(b,D)
+      iter = geniter(U, lambda, Dtb, step)
+      onChange(sliderControl.slidera.xval())
+    }
+
+    var eigenControl = renderEigenPanel(eigensum, U, x, b, wi, refit, true)
+
+    var barlengths = getStepsConvergence(lambda, step).map(Math.log)
+
+    var onChange = function(i) {
+      eigenControl.updateweights(numeric.dot(U,iter(Math.floor(Math.exp(i-0.1)) )))
+    }
+
+    var sliderControl = sliderBarGen(barlengths, function(i) {return Math.exp(i-0.1)}).update(onChange)(d3.select("#poly2"))
+
+    d3.select("#poly2").append("figcaption")
+          .style("width", "120px")
+          .style("position", "absolute")
+          .style("left", "820px")
+          .style("top","200px")
+          .html("When an eigenspace has converged to three significant digits, the bar greys out. Drag the observations to change fit.")
+
+    sliderControl.slidera.init()
+
+    // Swoopy Annotator
+    var annotations = [
+      {
+        "x": 0,
+        "y": 0,
+        "path": "M 74,202 A 52.274 52.274 0 0 0 134,245",
+        "text": "We begin at x=w=0",
+        "textOffset": [
+          21,
+          198
+        ]
+      }
+    ]
+
+    drawAnnotations(d3.select("#poly2"), annotations);
+  });
+
+  </script>
+<p>Vì có hai trạng thái là vị trí và vận tốc, nghiệm của mỗi chiều được điều khiển bởi hai trị riêng của một ma trận nhỏ. Hai trị riêng này quyết định liệu quá trình hội tụ êm, dao động tắt dần, hay phân kỳ.</p>
+<!-- <hr> -->
+<h2>Động Lực Học Của Momentum</h2>
+<p>Biểu đồ tham số cho thấy momentum có một “bản đồ khí hậu” phong phú hơn gradient descent: có vùng hội tụ đơn điệu, vùng dao động, vùng tới hạn, và vùng bất ổn.</p>
+<figure>
+<d-figure id="momentum2D" style="width:984px; height:540px">
+<div class="l-body" style="display:block">
+<div id="momentumCanvas" style="position:absolute; left:45px"></div>
+<div id="momentumAnnotation" style="position:absolute; width: 204px; height: 80px; left: 630px; top: 20px;"></div>
+<div class="figtext" style="position:absolute; width: 204px; height: 80px; left: 643px; top: 10px;">
+          Convergence Rate
+        </div>
+<figcaption style="position:absolute; width: 204px; height: 80px; left: 645px; top: 86px;">
+        A plot of <d-math>\max\{|\sigma_1|, |\sigma_2|\}</d-math> reveals distinct regions, each with its own style of convergence.
+        </figcaption>
+</div>
+<div id="taxonomy"></div>
+<svg id="momentumOverlay" style="position:absolute; width:984px; height:540px; z-index:4; pointer-events:none"></svg>
+</d-figure>
+</figure>
+<script src="assets/momentum.js"></script>
+<script>
+    document.querySelector("#momentum2D").addEventListener("ready", () => {
+      var defaults = [[0.0015, 0.9],
+                      [0.0015, 0.125],
+                      [0.01, 0.00001],
+                      [0.02, 0.05   ],
+                      [0.025, 0.235 ]]
+
+      coor = render2DSliderGen(
+        function(a,b,bold) {
+          var xy = coor(a,b)
+          updatePaths[0](xy[0], xy[1],bold)
+          updateStemGraphs[0](a,b)
+        },
+        function(a,b,bold) {
+          var xy = coor(a,b)
+          updatePaths[1](xy[0], xy[1],bold)
+          updateStemGraphs[1](a,b)
+        },
+        function(a,b,bold) {
+          var xy = coor(a,b)
+          updatePaths[2](xy[0], xy[1],bold)
+          updateStemGraphs[2](a,b)
+        },
+        function(a,b,bold) {
+          var xy = coor(a,b)
+          updatePaths[3](xy[0], xy[1],bold)
+          updateStemGraphs[3](a,b)
+        },
+        function(a,b,bold) {
+          var xy = coor(a,b)
+          updatePaths[4](xy[0], xy[1],bold)
+          updateStemGraphs[4](a,b)
+        }, defaults)(d3.select("#momentumCanvas"))
+
+      var tax = renderTaxonomy(d3.select("#momentum2D"))
+
+      var updatePaths = renderOverlay(d3.select("#momentumOverlay"), tax.div)
+      var updateStemGraphs = tax.update
+
+      colorMap(
+        d3.select("#momentumAnnotation"),
+        180,
+        d3.scaleLinear().domain([0,0.3,0.5,0.7,1,1.01]).range(colorbrewer.YlGnBu[5].concat(["black"])),
+        d3.scaleLinear().domain([0,1.2001]).range([0, 180])
+      )
+
+      var up = function (i, alpha, beta) {
+                var xy = coor(alpha, beta)
+                updatePaths[i](xy[0], xy[1], true)
+                updateStemGraphs[i](alpha,beta)
+              }
+
+      for (var i = 0; i<5; i++) {
+        up(i,defaults[i][0], defaults[i][1])
+      }
+
+    });
+  </script>
+<p>Một lợi ích xuất hiện ngay: momentum cho phép dùng cỡ bước lớn hơn gradient descent trước khi phân kỳ. Nhưng cỡ bước lớn hơn cũng kéo theo dao động, nên không thể hiểu nó chỉ như một bộ giảm xóc.</p>
+<!-- <hr> -->
+<h3>Hệ Số Tắt Dần Tới Hạn</h3>
+<p>Khi cỡ bước nhỏ, momentum có diễn giải vật lý như một dao động tử điều hòa có ma sát. Vị trí là lỗi hiện tại, vận tốc là biến momentum, còn gradient đóng vai trò lực kéo về điểm cân bằng.</p>
+<p>Hệ số tắt dần tới hạn là điểm cân bằng đẹp: đủ ma sát để tránh lắc quá mức, nhưng không nhiều đến mức làm chuyển động ì lại. Ở điểm này ta đạt cải thiện căn bậc hai so với gradient descent trên từng hướng riêng.</p>
+<figure>
+<d-figure id="momentum_annotations" style="width:530px; height:200px; display:block; position:relative; margin-top: -20px;">
+<span style="position:absolute; left:0px; top:0px">
+<d-math block="">y_{i}^{k+1}</d-math>
+</span>
+<span style="position:absolute; left:160px; top:0px">
+<d-math block="">=</d-math>
+</span>
+<span style="position:absolute;left: 355px;top:0px;">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:410px; top:0px">
+<d-math block="">\lambda_{i}x_{i}^{k}</d-math>
+</span>
+<figcaption style="position:absolute;left:410px;top: 60px;width:150px;">
+        and perturbed by an external force field
+      </figcaption>
+<figcaption style="position:absolute;left:0px;top: 60px;width:100px;">
+        We can think of <d-math>-y_i^k</d-math> as <b>velocity</b>
+</figcaption>
+<span style="position:absolute; left:200px; top:0px">
+<d-math block="">\beta y_{i}^{k}</d-math>
+</span>
+<figcaption style="position:absolute;left:200px;top: 60px;width:130px;">
+        which is dampened at each step
+      </figcaption>
+<span style="position:absolute;left: 0px;top: 100px;">
+<d-math block="">x_i^{k+1}</d-math>
+</span>
+<span style="position:absolute;left:160px;top: 100px;">
+<d-math block="">=</d-math>
+</span>
+<span style="position:absolute;left:200px;top: 100px;">
+<d-math block="">x_i^k - \alpha y_i^{k+1}</d-math>
+</span>
+<figcaption style="position:absolute;left:0px;top:155px;width:120px;">
+        And <d-math>x</d-math> is our particle's <b>position</b>
+</figcaption>
+<figcaption style="position:absolute;left:200px;top: 155px;width:280px;">
+        which is moved at each step by a small amount in the direction of the velocity <d-math>y^{k+1}_i</d-math>.
+      </figcaption>
+</d-figure>
+</figure>
+<p>Để có tốc độ toàn cục, ta phải tối ưu đồng thời cỡ bước và hệ số momentum cho toàn bộ phổ trị riêng. Công thức thu được đưa ra quy tắc thực dụng: khi bài toán điều kiện xấu, chọn momentum rất gần 1 và tăng cỡ bước đến sát ranh giới ổn định.</p>
+<script src="assets/phasediagram_description.js"></script>
+<figure>
+<d-figure id="phasediagram0" style="position:relative; width:970px; height:540px;">
+<div ;="" id="phasediagram0div" style="position:absolute; left:80px; top:10px"></div>
+</d-figure>
+</figure>
+<script>
+    document.querySelector("#phasediagram0").addEventListener("ready", () => {
+      phaseDiagram_dec(d3.select("#phasediagram0div"))
+
+      var figure = d3.select("#phasediagram0")
+      var figwidth = figure.style("width")
+      var figheight = figure.style("height")
+
+      var svg = figure.append("svg")
+        .style("width", figwidth)
+        .style("height", figheight)
+        .style("position", "absolute")
+        .style("top","0px")
+        .style("left","0px")
+        .style("pointer-events", "none")
+
+      renderDraggable(svg, [178.5, 66], [199.5, 66], 4, "Initial point <tspan x=\"0\" dy=\"1.2em\">x = 1, y = 1</tspan>").attr("opacity", 0.5)
+    });
+  </script>
+<p>Các tham số tối ưu theo nghĩa tiệm cận không nhất thiết cho loss giảm nhanh nhất ở vài vòng đầu. Vì thế trong thực hành vẫn cần quan sát quỹ đạo, không chỉ nhìn công thức cuối cùng.</p>
+<figure>
+<d-figure id="phasediagram1" style="position:relative; width:648px; height:490px;"></d-figure>
+</figure>
+
+<script src="assets/phasediagram.js"></script>
+<script>
+    document.querySelector("#phasediagram1").addEventListener("ready", function() {
+      phaseDiagram(d3.select("#phasediagram1"));
+    });
+  </script>
+<p>Bài toán tô màu minh họa điều này trên đồ thị. Ta muốn vài điểm đã biết kéo các điểm lân cận về cùng màu, đồng thời làm nghiệm mượt trên cạnh của đồ thị.</p>
+<h3>Tham Số Tối Ưu</h3>
+<p>Gradient descent ở đây tương đương với lan truyền thông tin cục bộ. Màu chỉ đi từ đỉnh này sang đỉnh kế bên qua từng vòng lặp, nên trên các đồ thị dài và mảnh, tín hiệu truyền rất chậm.</p>
+<figure id="conv_rate_comparisons" style="width:530px; height:19px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<div style="position:relative; top:-40px">
+<span style="position:absolute; left:16px">
+<d-math block="">\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}</d-math>
+</span>
+<figcaption style="position:absolute;left: 116px;top: 29px;width:130px;">
+    Tốc độ hội tụ, <b>Momentum</b>
+</figcaption>
+<span style="position:absolute; left:313px">
+<d-math block=""> \frac{\kappa-1}{\kappa+1}</d-math>
+</span>
+<figcaption style="position:absolute;left: 393px;top: 29px;width:150px;">
+    Tốc độ hội tụ, <b>Gradient Descent</b>
+</figcaption>
+</div>
+</figure>
+<p>Phổ của Laplacian đồ thị giải thích khác biệt đó. Đồ thị nhỏ-thế-giới hoặc đồ thị dày có điều kiện tốt; lưới tốt hơn khi số chiều tăng; đường dài mảnh có điều kiện xấu và làm tối ưu khó.</p>
+<figure>
+<d-figure id="milestonesMomentumFig" style="position:relative; width:920px; height:470px">
+<figcaption style="position:absolute; text-align:left; top:30px; left:135px; width:280px; height:120px">Ta có thể phân rã lỗi với momentum theo các trị riêng. Mức giảm không còn đơn điệu, nhưng nhanh hơn đáng kể.</figcaption>
+<figcaption style="position:absolute; text-align:left; top:210px; left:15px; width:280px; height:120px; font-size:15px"> <d-math>f(w^k) - f(w^\star)</d-math></figcaption>
+<figcaption style="position:absolute; text-align:left; top:430px; left:140px; width:780px; height:120px">Tham số tối ưu theo tốc độ tiệm cận không nhất thiết cho hội tụ nhanh nhất ở các vòng đầu.</figcaption>
+<div class="figtext" style="position:absolute; left:705px; top:11px">Cỡ bước α = </div>
+<div class="figtext" style="position:absolute; left:464px; top:30px">Momentum β = </div>
+<div id="sliderStep2D" style="position:absolute; left:550px; width:250px; height:100px; top:10px"></div>
+<div id="milestonesMomentum" style="position:relative; left:15px"></div>
+</d-figure>
+</figure>
+<script>
+    document.querySelector("#milestonesMomentumFig").addEventListener("ready", function() {
+      var graphDiv = d3.select("#milestonesMomentum")
+        .style("width",  920 + "px")
+        .style("height", 300 + "px")
+        .style("top", "170px")
+        .style("position", "relative")
+        .style("margin-left", "auto")
+        .style("margin-right", "auto")
+        .attr("width", 920)
+        .attr("height", 500);
+
+      var svg = graphDiv.append("svg").attr("width", 940).attr("height", 500);
+
+      var update = renderMilestones(svg, function() {})
+      var reset = slider2D(d3.select("#sliderStep2D"), function(x,y) { update(x,y) }, 1, 100);
+
+      // // Swoopy Annotator
+      annotations = [
+        {
+          "x": 0,
+          "y": 0,
+          "path": "M 798,98 A 27.97 27.97 0 0 0 760.9999389648438,70.9999771118164",
+          "text": "Optimal parameters",
+          "textOffset": [
+            740,
+            109
+          ]
+        }
+      ]
+      var sel = drawAnnotations(d3.select("#milestonesMomentumFig"), annotations);
+      sel.selectAll("text").style("cursor", "pointer").style("pointer-events","all").on("click", reset);
+    });
+  </script>
+<p>Momentum tăng tốc rõ rệt trong bài toán này, nhưng nó không phá vỡ mọi giới hạn. Nếu thông tin phải lan truyền qua các tương tác cục bộ, không thuật toán bậc nhất tuyến tính nào có thể làm tín hiệu xuất hiện tức thời ở xa.</p>
+<!-- <hr> -->
+<h2>Ví Dụ: Bài Toán Tô Màu</h2>
+<p>Để hiểu giới hạn, ta mở rộng lớp thuật toán: gradient descent, momentum, conjugate gradient và nhiều biến thể bậc nhất đều có thể viết như tổ hợp tuyến tính của các gradient trong quá khứ.</p>
+<figure id="colorizer_equation" style="width:530px; height:95px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<div style="position:relative; top:-40px">
+<span style="position:absolute; top:10px">
+<d-math block="">\text{minimize} </d-math>
+</span>
+<span style="position:absolute; left:90px">
+<d-math block="">\qquad  \frac{1}{2} \sum_{i\in D} (w_i - 1)^2 </d-math>
+</span>
+<figcaption style="position:absolute; left:140px; top:100px; width:130px">
+    The <b>colorizer</b> pulls distinguished pixels towards 1
+    </figcaption>
+<span style="position:absolute; left:310px; top:10px">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:350px">
+<d-math block="">\frac{1}{2} \sum_{i,j\in E} (w_i - w_j)^2.</d-math>
+</span>
+<figcaption style="position:absolute; left:353px; top:100px; width:150px">
+    The <b>smoother</b> spreads out the color
+    </figcaption>
+</div>
+</figure>
+<p>Với một oracle chống đối, có thể xây dựng bài toán trong đó nhiều tọa độ vẫn buộc phải bằng 0 sau một số vòng lặp hữu hạn. Vùng chưa bị ảnh hưởng này tạo thành một “nón ánh sáng” của thông tin.</p>
+<figure>
+<d-figure id="flow" style="position: relative;display: block;margin-left: auto;margin-right: auto;width: 920px;height: 705px;">
+<figcaption style="left:790px; top:430px; position:absolute; width:130px">
+          The eigenvectors of the colorization problem form a generalized Fourier basis for <d-math>R^n</d-math>. The smallest eigenvalues have low frequencies, hence gradient descent corrects high frequency errors well but not low frequency ones.
+      </figcaption>
+</d-figure>
+</figure>
+<script src="assets/flow.js"></script>
+<script>
+    document.querySelector("#flow").addEventListener("ready", function(callback) {
+      d3.queue()
+        .defer(d3.json, "assets/data/Sigma.json")
+        .defer(d3.json, "assets/data/matrix.json")
+        .defer(d3.json, "assets/data/Uval.json")
+        .await(function(error, FlowSigma, M, FlowU) {
+          if (error) {
+            console.error("Error loading data files");
+          } else {
+            var reset = renderFlowWidget(d3.select("#flow"), FlowSigma, M, FlowU)
+            // Swoopy Annotator
+            var annotations = [
+              {
+                "x": 0,
+                "y": 0,
+                "path": "M 389,55 A 28.57 28.57 0 0 0 352,30",
+                "text": "Optimal parameters",
+                "textOffset": [
+                  341,
+                  65
+                ]
+              }
+            ]
+            var sel = drawAnnotations(d3.select("#flow"), annotations)
+            sel.selectAll("text").style("cursor", "pointer").style("pointer-events","all").on("click", reset)
+          }
+        });
+    });
+  </script>
+<p>Kết quả cận dưới không nên đọc như lời chê momentum. Nó chỉ nói rằng, trong lớp phương pháp rất rộng này, tăng tốc đã gần chạm giới hạn có thể đạt được khi chỉ dùng thông tin gradient bậc nhất.</p>
+<figure style="width:550px; height:95px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<div style="position:relative; top:-35px">
+<span style="position:absolute; left:0px; top:10px">
+<d-math block="">\text{minimize}</d-math>
+</span>
+<figcaption style="position:absolute; left:130px; top:90px; width:140px;">
+  The <b>smoother</b>'s quadratic form is the <b>Graph Laplacian</b>
+</figcaption>
+<span style="position:absolute; left:310px; top:0px">
+<d-math block="">\frac{1}{2}\sum_{i\in D}\left(x^{T}e_{i}e_{i}^{T}x-e_{i}^{T}x\right)</d-math>
+</span>
+<span style="position:absolute; left:255px; top:10px">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:130px; top:0px">
+<d-math block="">\frac{1}{2}x^{T}L_{G}x</d-math>
+</span>
+<figcaption style="position:absolute; left: 310px; top: 90px;width:250px;">
+  And the colorizer is a small low rank correction with a linear term. <d-math>e_i</d-math> is the <d-math>i^{th}</d-math> unit vector.
+  </figcaption>
+</div>
+</figure>
+<p>Cuối cùng, ta xét gradient ngẫu nhiên. Trong học máy, gradient thường được ước lượng từ minibatch nên luôn chứa nhiễu.</p>
+<figure>
+<d-figure id="laplacianConditioning" style="width:900px; height:265px">
+<svg height="300" id="graph" width="900"></svg>
+<figcaption id="expander" style="position:absolute; top:210px; width:200px">Đồ thị nhỏ-thế-giới và đồ thị dày có điều kiện rất tốt.</figcaption>
+<figcaption id="expander" style="position:absolute; left:300px; top:210px; width:200px">Điều kiện của lưới tốt hơn khi số chiều tăng.</figcaption>
+<figcaption id="expander" style="position:absolute; left:600px; top:210px; width:200px">Đồ thị dài và mảnh, như đường thẳng, có điều kiện xấu.</figcaption>
+</d-figure>
+</figure>
+<script src="assets/graph.js"></script>
+<script>
+    document.querySelector("#laplacianConditioning").addEventListener("ready", function() {
+      var g1 = d3.select("#graph").append("g").attr("transform", "translate(-70,0)");
+      genExpander(g1);
+      var g2 = d3.select("#graph").append("g").attr("transform", "translate(230,0)");
+      genGrid(g2);
+      var g3 = d3.select("#graph").append("g").attr("transform", "translate(530,0)");
+      genPath(g3);
+    });
+  </script>
+<p>Có thể tách gradient xấp xỉ thành gradient thật cộng với lỗi ngẫu nhiên. Trên hàm bậc hai, lỗi tối ưu cũng tách thành phần tất định và phần nhiễu tích lũy.</p>
+<!-- <hr> -->
+<h2>Giới Hạn Của Các Phương Pháp Đi Xuống</h2>
+<p>Điều này tạo ra một đánh đổi khó chịu. Cỡ bước nhỏ làm giảm lỗi ngẫu nhiên nhưng làm hội tụ chậm. Momentum lớn giúp giai đoạn đầu đi nhanh hơn, nhưng cũng có thể làm nhiễu tích tụ mạnh hơn.</p>
+<p>Trong thực hành mạng nơ-ron, giai đoạn quá độ ban đầu thường quan trọng hơn giai đoạn tinh chỉnh cuối. Vì vậy momentum vẫn rất hữu ích, ngay cả khi phân tích nhiễu cho thấy nó không miễn phí.</p>
+<h3>Một Chuyến Đi Trong Không Gian Thuật Toán</h3>
+<p>Nghiên cứu về tăng tốc đang sống lại với nhiều cách nhìn: phương trình vi phân, đa thức xấp xỉ, hình học lồi và đối ngẫu. Mỗi góc nhìn giải thích một phần của hiện tượng.</p>
+<h3>Oracle Kháng Cự</h3>
+<p>Momentum vì thế lớn hơn câu chuyện quả bóng lăn xuống đồi. Đó là một thuật toán nơi phổ, dao động, điều kiện bài toán và nhiễu cùng quyết định hành vi. Khi hiểu được các mảnh này, ta biết rõ hơn lúc nào nên tin vào momentum và lúc nào cần thận trọng.</p>
+<figure style="width:610px; height:65px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<div style="position:relative; top:-35px">
+<span style="position:absolute; left:0px; top:9px">
+<d-math block="">f^n(w)</d-math>
+</span>
+<span style="position:absolute; left:72px; top:9px">
+<d-math block="">=</d-math>
+</span>
+<figcaption style="position:absolute; left:105px; top:90px; width:120px;">
+  with a colorizer of one node
+  </figcaption>
+<span style="position:absolute; left:105px; top:0px">
+<d-math block="">\frac{1}{2}\left(w_{1}-1\right)^{2}</d-math>
+</span>
+<span style="position:absolute; left:240px; top:6px">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:275px; top:-10px">
+<d-math block="">\frac{1}{2}\sum_{i=1}^{n}(w_{i}-w_{i+1})^{2}</d-math>
+</span>
+<figcaption style="position:absolute; left: 275px; top:90px;width:210px;">
+  strong couplings of adjacent nodes in the path,
+  </figcaption>
+<span style="position:absolute; left:475px; top:6px">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:505px; top:-2px">
+<d-math block="">\frac{2}{\kappa-1}\|w\|^{2}.</d-math>
+</span>
+<figcaption style="position:absolute; left:505px; top:90px;width:150px;">
+  and a small regularization term.
+  </figcaption>
+</div>
+</figure>
+
+<figure>
+<d-figure id="rosenViz" style="width:950px; height:630px">
+<div id="sliderz" style="position:absolute;top: 14px;left:575px;"></div>
+<div class="figtext" style="position:absolute; pointer-events:none; top:14px; width:300px; left:729px; height:100px">Cỡ bước α = </div>
+<div class="figtext" style="position:absolute; pointer-events:none; top:35px; width:488px; left:488px; height:100px">Momentum β = </div>
+<figcaption style="width:270px; position:absolute; left:150px; top:38px">Năm mươi vòng lặp đầu của momentum trên Convex Rosenbrock với n=25.</figcaption>
+<div style="position:absolute; top:150px; left:-80px">
+<figcaption style="width:160px; position:absolute; left:670px; top:90px">Tam giác này là vùng chết: các phần tử lặp vẫn bằng 0 bất kể tham số.</figcaption>
+<figcaption style="width:160px; position:absolute; left:670px; top:310px">Phần còn lại là nón ảnh hưởng của vòng lặp; momentum hoạt động tốt với tham số tối ưu.</figcaption>
+<div id="iterates" style="position:absolute; top:60px; left:0"></div>
+<div class="figtext" style="position:absolute; top:-2px; width:300px; left:452px; height:100px">Error</div>
+<div id="rosen_colorbar1" style="position:absolute; top:0px; width:300px; left:440px; height:100px"></div>
+<div class="figtext" style="position:absolute; top:-2px; width:300px; left:232px; height:100px">Weights</div>
+<div id="rosen_colorbar2" style="position:absolute; top:0px; width:300px; left:220px; height:100px"></div>
+</div>
+</d-figure>
+</figure>
+<script>
+  document.querySelector("#rosenViz").addEventListener("ready", function(callback) {
+      var RQ = [[0.033430859446525574,0.06637421995401382,0.09834969788789749,0.1288910210132599,0.1575528085231781,0.18391713500022888,0.20759953558444977,0.22825466096401215,0.24558131396770477,0.25932684540748596,0.2692908048629761,0.2753278911113739,0.2773500978946686,0.2753278911113739,0.2692908048629761,0.25932684540748596,0.24558131396770477,0.22825466096401215,0.20759953558444977,0.18391713500022888,0.1575528085231781,0.1288910210132599,0.09834969788789749,0.06637421995401382,0.033430859446525574],[-0.06637421995401382,-0.1288910210132599,-0.18391713500022888,-0.22825466096401215,-0.25932684540748596,-0.2753278911113739,-0.2753278911113739,-0.25932684540748596,-0.22825466096401215,-0.18391713500022888,-0.1288910210132599,-0.06637421995401382,-1.917815576756455e-14,0.06637421995401382,0.1288910210132599,0.18391713500022888,0.22825466096401215,0.25932684540748596,0.2753278911113739,0.2753278911113739,0.25932684540748596,0.22825466096401215,0.18391713500022888,0.1288910210132599,0.06637421995401382],[0.09834969788789749,0.18391713500022888,0.24558131396770477,0.2753278911113739,0.2692908048629761,0.22825466096401215,0.1575528085231781,0.06637421995401382,-0.033430859446525574,-0.1288910210132599,-0.20759953558444977,-0.25932684540748596,-0.2773500978946686,-0.25932684540748596,-0.20759953558444977,-0.1288910210132599,-0.033430859446525574,0.06637421995401382,0.1575528085231781,0.22825466096401215,0.2692908048629761,0.2753278911113739,0.24558131396770477,0.18391713500022888,0.09834969788789749],[0.1288910210132599,0.22825466096401215,0.2753278911113739,0.25932684540748596,0.18391713500022888,0.06637421995401382,-0.06637421995401382,-0.18391713500022888,-0.25932684540748596,-0.2753278911113739,-0.22825466096401215,-0.1288910210132599,-1.2834394835694717e-14,0.1288910210132599,0.22825466096401215,0.2753278911113739,0.25932684540748596,0.18391713500022888,0.06637421995401382,-0.06637421995401382,-0.18391713500022888,-0.25932684540748596,-0.2753278911113739,-0.22825466096401215,-0.1288910210132599],[-0.1575528085231781,-0.25932684540748596,-0.2692908048629761,-0.18391713500022888,-0.033430859446525574,0.1288910210132599,0.24558131396770477,0.2753278911113739,0.20759953558444977,0.06637421995401382,-0.09834969788789749,-0.22825466096401215,-0.2773500978946686,-0.22825466096401215,-0.09834969788789749,0.06637421995401382,0.20759953558444977,0.2753278911113739,0.24558131396770477,0.1288910210132599,-0.033430859446525574,-0.18391713500022888,-0.2692908048629761,-0.25932684540748596,-0.1575528085231781],[-0.18391713500022888,-0.2753278911113739,-0.22825466096401215,-0.06637421995401382,0.1288910210132599,0.25932684540748596,0.25932684540748596,0.1288910210132599,-0.06637421995401382,-0.22825466096401215,-0.2753278911113739,-0.18391713500022888,-4.583645525716709e-15,0.18391713500022888,0.2753278911113739,0.22825466096401215,0.06637421995401382,-0.1288910210132599,-0.25932684540748596,-0.25932684540748596,-0.1288910210132599,0.06637421995401382,0.22825466096401215,0.2753278911113739,0.18391713500022888],[-0.20759953558444977,-0.2753278911113739,-0.1575528085231781,0.06637421995401382,0.24558131396770477,0.25932684540748596,0.09834969788789749,-0.1288910210132599,-0.2692908048629761,-0.22825466096401215,-0.033430859446525574,0.18391713500022888,0.2773500978946686,0.18391713500022888,-0.033430859446525574,-0.22825466096401215,-0.2692908048629761,-0.1288910210132599,0.09834969788789749,0.25932684540748596,0.24558131396770477,0.06637421995401382,-0.1575528085231781,-0.2753278911113739,-0.20759953558444977],[-0.22825466096401215,-0.25932684540748596,-0.06637421995401382,0.18391713500022888,0.2753278911113739,0.1288910210132599,-0.1288910210132599,-0.2753278911113739,-0.18391713500022888,0.06637421995401382,0.25932684540748596,0.22825466096401215,4.337912797388764e-15,-0.22825466096401215,-0.25932684540748596,-0.06637421995401382,0.18391713500022888,0.2753278911113739,0.1288910210132599,-0.1288910210132599,-0.2753278911113739,-0.18391713500022888,0.06637421995401382,0.25932684540748596,0.22825466096401215],[-0.24558131396770477,-0.22825466096401215,0.033430859446525574,0.25932684540748596,0.20759953558444977,-0.06637421995401382,-0.2692908048629761,-0.18391713500022888,0.09834969788789749,0.2753278911113739,0.1575528085231781,-0.1288910210132599,-0.2773500978946686,-0.1288910210132599,0.1575528085231781,0.2753278911113739,0.09834969788789749,-0.18391713500022888,-0.2692908048629761,-0.06637421995401382,0.20759953558444977,0.25932684540748596,0.033430859446525574,-0.22825466096401215,-0.24558131396770477],[-0.25932684540748596,-0.18391713500022888,0.1288910210132599,0.2753278911113739,0.06637421995401382,-0.22825466096401215,-0.22825466096401215,0.06637421995401382,0.2753278911113739,0.1288910210132599,-0.18391713500022888,-0.25932684540748596,-2.6265288907570752e-15,0.25932684540748596,0.18391713500022888,-0.1288910210132599,-0.2753278911113739,-0.06637421995401382,0.22825466096401215,0.22825466096401215,-0.06637421995401382,-0.2753278911113739,-0.1288910210132599,0.18391713500022888,0.25932684540748596],[0.2692908048629761,0.1288910210132599,-0.20759953558444977,-0.22825466096401215,0.09834969788789749,0.2753278911113739,0.033430859446525574,-0.25932684540748596,-0.1575528085231781,0.18391713500022888,0.24558131396770477,-0.06637421995401382,-0.2773500978946686,-0.06637421995401382,0.24558131396770477,0.18391713500022888,-0.1575528085231781,-0.25932684540748596,0.033430859446525574,0.2753278911113739,0.09834969788789749,-0.22825466096401215,-0.20759953558444977,0.1288910210132599,0.2692908048629761],[0.2753278911113739,0.06637421995401382,-0.25932684540748596,-0.1288910210132599,0.22825466096401215,0.18391713500022888,-0.18391713500022888,-0.22825466096401215,0.1288910210132599,0.25932684540748596,-0.06637421995401382,-0.2753278911113739,-2.224606886845463e-15,0.2753278911113739,0.06637421995401382,-0.25932684540748596,-0.1288910210132599,0.22825466096401215,0.18391713500022888,-0.18391713500022888,-0.22825466096401215,0.1288910210132599,0.25932684540748596,-0.06637421995401382,-0.2753278911113739],[0.2773500978946686,1.2625047254649028e-16,-0.2773500978946686,-6.312523627324514e-16,0.2773500978946686,8.83753307825432e-16,-0.2773500978946686,-8.83753307825432e-16,0.2773500978946686,1.5781309068311285e-15,-0.2773500978946686,-4.734392720493385e-16,0.2773500978946686,2.0200075607438445e-15,-0.2773500978946686,-1.7990691808479273e-15,0.2773500978946686,1.6728188141805554e-15,-0.2773500978946686,-1.4518804342846382e-15,0.2773500978946686,-3.4718879950284827e-16,-0.2773500978946686,1.2625047254649028e-15,0.2773500978946686],[-0.2753278911113739,0.06637421995401382,0.25932684540748596,-0.1288910210132599,-0.22825466096401215,0.18391713500022888,0.18391713500022888,-0.22825466096401215,-0.1288910210132599,0.25932684540748596,0.06637421995401382,-0.2753278911113739,-1.0026396759284933e-15,0.2753278911113739,-0.06637421995401382,-0.25932684540748596,0.1288910210132599,0.22825466096401215,-0.18391713500022888,-0.18391713500022888,0.22825466096401215,0.1288910210132599,-0.25932684540748596,-0.06637421995401382,0.2753278911113739],[0.2692908048629761,-0.1288910210132599,-0.20759953558444977,0.22825466096401215,0.09834969788789749,-0.2753278911113739,0.033430859446525574,0.25932684540748596,-0.1575528085231781,-0.18391713500022888,0.24558131396770477,0.06637421995401382,-0.2773500978946686,0.06637421995401382,0.24558131396770477,-0.18391713500022888,-0.1575528085231781,0.25932684540748596,0.033430859446525574,-0.2753278911113739,0.09834969788789749,0.22825466096401215,-0.20759953558444977,-0.1288910210132599,0.2692908048629761],[-0.25932684540748596,0.18391713500022888,0.1288910210132599,-0.2753278911113739,0.06637421995401382,0.22825466096401215,-0.22825466096401215,-0.06637421995401382,0.2753278911113739,-0.1288910210132599,-0.18391713500022888,0.25932684540748596,1.770693656524247e-16,-0.25932684540748596,0.18391713500022888,0.1288910210132599,-0.2753278911113739,0.06637421995401382,0.22825466096401215,-0.22825466096401215,-0.06637421995401382,0.2753278911113739,-0.1288910210132599,-0.18391713500022888,0.25932684540748596],[0.24558131396770477,-0.22825466096401215,-0.033430859446525574,0.25932684540748596,-0.20759953558444977,-0.06637421995401382,0.2692908048629761,-0.18391713500022888,-0.09834969788789749,0.2753278911113739,-0.1575528085231781,-0.1288910210132599,0.2773500978946686,-0.1288910210132599,-0.1575528085231781,0.2753278911113739,-0.09834969788789749,-0.18391713500022888,0.2692908048629761,-0.06637421995401382,-0.20759953558444977,0.25932684540748596,-0.033430859446525574,-0.22825466096401215,0.24558131396770477],[0.22825466096401215,-0.25932684540748596,0.06637421995401382,0.18391713500022888,-0.2753278911113739,0.1288910210132599,0.1288910210132599,-0.2753278911113739,0.18391713500022888,0.06637421995401382,-0.25932684540748596,0.22825466096401215,9.870699398085384e-16,-0.22825466096401215,0.25932684540748596,-0.06637421995401382,-0.18391713500022888,0.2753278911113739,-0.1288910210132599,-0.1288910210132599,0.2753278911113739,-0.18391713500022888,-0.06637421995401382,0.25932684540748596,-0.22825466096401215],[-0.20759953558444977,0.2753278911113739,-0.1575528085231781,-0.06637421995401382,0.24558131396770477,-0.25932684540748596,0.09834969788789749,0.1288910210132599,-0.2692908048629761,0.22825466096401215,-0.033430859446525574,-0.18391713500022888,0.2773500978946686,-0.18391713500022888,-0.033430859446525574,0.22825466096401215,-0.2692908048629761,0.1288910210132599,0.09834969788789749,-0.25932684540748596,0.24558131396770477,-0.06637421995401382,-0.1575528085231781,0.2753278911113739,-0.20759953558444977],[-0.18391713500022888,0.2753278911113739,-0.22825466096401215,0.06637421995401382,0.1288910210132599,-0.25932684540748596,0.25932684540748596,-0.1288910210132599,-0.06637421995401382,0.22825466096401215,-0.2753278911113739,0.18391713500022888,8.371955066048889e-16,-0.18391713500022888,0.2753278911113739,-0.22825466096401215,0.06637421995401382,0.1288910210132599,-0.25932684540748596,0.25932684540748596,-0.1288910210132599,-0.06637421995401382,0.22825466096401215,-0.2753278911113739,0.18391713500022888],[-0.1575528085231781,0.25932684540748596,-0.2692908048629761,0.18391713500022888,-0.033430859446525574,-0.1288910210132599,0.24558131396770477,-0.2753278911113739,0.20759953558444977,-0.06637421995401382,-0.09834969788789749,0.22825466096401215,-0.2773500978946686,0.22825466096401215,-0.09834969788789749,-0.06637421995401382,0.20759953558444977,-0.2753278911113739,0.24558131396770477,-0.1288910210132599,-0.033430859446525574,0.18391713500022888,-0.2692908048629761,0.25932684540748596,-0.1575528085231781],[-0.1288910210132599,0.22825466096401215,-0.2753278911113739,0.25932684540748596,-0.18391713500022888,0.06637421995401382,0.06637421995401382,-0.18391713500022888,0.25932684540748596,-0.2753278911113739,0.22825466096401215,-0.1288910210132599,-3.0802549003271684e-16,0.1288910210132599,-0.22825466096401215,0.2753278911113739,-0.25932684540748596,0.18391713500022888,-0.06637421995401382,-0.06637421995401382,0.18391713500022888,-0.25932684540748596,0.2753278911113739,-0.22825466096401215,0.1288910210132599],[-0.09834969788789749,0.18391713500022888,-0.24558131396770477,0.2753278911113739,-0.2692908048629761,0.22825466096401215,-0.1575528085231781,0.06637421995401382,0.033430859446525574,-0.1288910210132599,0.20759953558444977,-0.25932684540748596,0.2773500978946686,-0.25932684540748596,0.20759953558444977,-0.1288910210132599,0.033430859446525574,0.06637421995401382,-0.1575528085231781,0.22825466096401215,-0.2692908048629761,0.2753278911113739,-0.24558131396770477,0.18391713500022888,-0.09834969788789749],[-0.06637421995401382,0.1288910210132599,-0.18391713500022888,0.22825466096401215,-0.25932684540748596,0.2753278911113739,-0.2753278911113739,0.25932684540748596,-0.22825466096401215,0.18391713500022888,-0.1288910210132599,0.06637421995401382,6.798085926082532e-17,-0.06637421995401382,0.1288910210132599,-0.18391713500022888,0.22825466096401215,-0.25932684540748596,0.2753278911113739,-0.2753278911113739,0.25932684540748596,-0.22825466096401215,0.18391713500022888,-0.1288910210132599,0.06637421995401382],[0.033430859446525574,-0.06637421995401382,0.09834969788789749,-0.1288910210132599,0.1575528085231781,-0.18391713500022888,0.20759953558444977,-0.22825466096401215,0.24558131396770477,-0.25932684540748596,0.2692908048629761,-0.2753278911113739,0.2773500978946686,-0.2753278911113739,0.2692908048629761,-0.25932684540748596,0.24558131396770477,-0.22825466096401215,0.20759953558444977,-0.18391713500022888,0.1575528085231781,-0.1288910210132599,0.09834969788789749,-0.06637421995401382,0.033430859446525574]]
+
+    RLambda = [4.6419172286987305,15.514562606811523,33.45938491821289,58.21471405029297,89.4195556640625,126.61888122558594,169.27023315429688,216.7516632080078,268.37078857421875,323.3748474121094,380.9618225097656,440.29193115234375,500.5,560.7080688476562,620.0381469726562,677.6251220703125,732.6292114257812,784.2483520507812,831.7297973632812,874.381103515625,911.5804443359375,942.7852783203125,967.5405883789062,985.4854125976562,996.3580932617188]
+
+    var alpha = 0.003
+    var beta = 0.8
+    var b = zeros(25); b[0] =  249.75
+    var iter = geniterMomentum(RQ, RLambda, b, alpha, beta).iter
+    var res = function(i) { return iter(i)[0] }
+
+    var sampleSVG = d3.select("#iterates")
+      .style("display", "block")
+        .append("svg")
+        .attr("width", 770)
+        .attr("height", 700)
+
+    var rosen = d3.scaleLinear().domain([0,0.2,0.5,0.6,0.8]).range(colorbrewer.YlGnBu[5]);
+    var jet = d3.scaleLinear().domain([-0,0.1,0.2,0.5,1.0,8]).range(colorbrewer.YlGnBu[5]);
+    var contrast = d3.scaleLinear().domain([-12,0,12]).range(colorbrewer.YlGnBu[3]);
+
+    var xstar = iter(10000000)
+    var numIters = 52
+
+    var pathstr = "M 8,0"
+
+    for (var j = 0; j < 27; j++) {
+      if (j != 26 && j > 0) {
+        pathstr = pathstr + "L " + j*8 + "," + (j-1)*8 +  "L " + j*8 + "," + j*8
+      }
+      if (j == 0) {
+        //pathstr = pathstr + "L " + j*8 + "," + j*8
+      }
+      if (j == 26) {
+        pathstr = pathstr + "L " + j*8 + "," + (j-1)*8
+      }
+    }
+    pathstr = pathstr + "L "+ 26*8 + ",0 L 8,0 "
+
+
+    var Disps3 = []
+    var errorPlot = sampleSVG.append("g").attr("transform", "translate(" + 440 + ",0)")
+    for (var j = 0; j < numIters; j++) {
+      var disp = errorPlot.append("g")
+
+      var denter = disp.selectAll("rect")
+          .data(iter(j)[1])
+          .enter()
+
+      denter.append("rect")
+          .style("fill", function(d,i) { return rosen(d) })
+          .attr("height", 7.7)
+          .attr("width", 7.7)
+          .attr("x", function(d, i){return i*8+ 10})
+          .attr("y", function(d, i){return j*8 })
+      Disps3.push(disp)
+    }
+
+    errorPlot.append("g").append("path").attr("d", pathstr).style("stroke","black").style("fill","none").style("stroke-width","1px").attr("transform", "translate(2,0.5)")
+
+    var Disps4 = []
+    var errorPlot = sampleSVG.append("g").attr("transform", "translate(" + 220 + ",0)")
+    for (var j = 0; j < numIters; j++) {
+      var disp = errorPlot.append("g")
+
+      var denter = disp.selectAll("rect")
+          .data(iter(j)[1])
+          .enter()
+
+      denter.append("rect")
+          .style("fill", function(d,i) { return jet(d) })
+          .attr("height", 7.7)
+          .attr("width", 7.7)
+          .attr("x", function(d, i){return i*8+ 10})
+          .attr("y", function(d, i){return j*8 })
+
+      if ((j % 10 == 0) || j == 0) {
+      disp.append("text")
+          .attr("class", "figtext")
+          .attr("text-anchor", "end")
+          .attr("x", 0)
+          .attr("y", function(d, i){return (j*8 + 10) })
+          .html( (j == 0) ? "Iteration 0" : "" + j)
+      }
+
+      Disps4.push(disp)
+    }
+
+    errorPlot.append("g").append("path").attr("d", pathstr).style("stroke","black").style("fill","none").style("stroke-width","1px").attr("transform", "translate(2,0.5)")
+
+
+    function update(alpha, beta) {
+      var iter = geniterMomentum(RQ, RLambda, b, Math.max(alpha, 0.00001), Math.min(Math.max(beta, 0.00001), 0.999)).iter
+      for (var j = 0; j < numIters; j++) {
+        var iterj = iter(j)
+        Disps3[j].selectAll("rect").data(iterj[1]).merge(Disps3[j]).style("fill", function(d,i) { return rosen(Math.abs(d - xstar[1][i]) ) })
+        Disps4[j].selectAll("rect").data(iterj[1]).merge(Disps4[j]).style("fill", function(d,i) { return jet(d) })
+
+      }
+    }
+
+    var reset = slider2D(d3.select("#sliderz"), function(x,y) { update(x/RLambda[RLambda.length - 1],y) }, 4.6, 996.35)
+
+    update(0.0035749243028120182, 0.8095238095238095)
+
+    colorMap( d3.select("#rosen_colorbar1"),
+              194,
+              rosen,
+              d3.scaleLinear().domain([0,1]).range([0, 194]) )
+
+    colorMap( d3.select("#rosen_colorbar2"),
+              194,
+              jet,
+              d3.scaleLinear().domain([0,1]).range([0, 194]) );
+
+    // Swoopy Annotator
+    var annotations = [
+      {
+        "x": 0,
+        "y": 0,
+        "path": "M 817,95 A 23.869 23.869 0 0 0 792,72",
+        "text": "Optimal parameters",
+        "textOffset": [
+          767,
+          109
+        ]
+      }
+    ]
+    var sel = drawAnnotations(d3.select("#rosenViz"), annotations)
+    sel.selectAll("text").style("cursor", "pointer").style("pointer-events","all").on("click", reset)
+
+  });
+
+  </script>
+
+<d-math block="">
+  \begin{array}{lllllllll}
+    w^{0} &amp; = &amp; [~~0, &amp; 0, &amp; 0, &amp; \ldots &amp; 0, &amp; 0, &amp; \ldots &amp; 0~]\\[0.35em]
+    w^{1} &amp; = &amp; [~w_{1}^{1}, &amp; 0, &amp; 0, &amp; \ldots &amp; 0, &amp; 0, &amp; \ldots &amp; 0~]\\[0.35em]
+    w^{2} &amp; = &amp; [~w_{1}^{2}, &amp; w_{2}^{2}, &amp; 0, &amp; \ldots &amp; 0, &amp; 0, &amp; \ldots &amp; 0~]\\[0.35em]
+     &amp; ~ \vdots \\
+   w^{k} &amp; = &amp; [~w_{1}^{k}, &amp; w_{2}^{k}, &amp; w_{3}^{k}, &amp; \ldots &amp;  w_{k}^{k}, &amp; 0, &amp; \ldots &amp; 0~].\\
+  \end{array}
+  </d-math>
+
+
+<h2>Momentum Với Gradient Ngẫu Nhiên</h2>
+
+<figure id="truegradientpluserror" style="width:510px; height:50px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<div style="position:relative; top:-45px">
+<span style="position:absolute; left:50px; top:9px">
+<d-math block="">\nabla f(w)</d-math>
+</span>
+<figcaption style="position:absolute; left:50px; top:70px; width:140px;">gradient thật</figcaption>
+<span style="position:absolute; left:170px; top:9px">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:230px; top:9px">
+<d-math block="">\text{error}(w).</d-math>
+</span>
+<figcaption style="position:absolute; left:230px; top:70px;width:300px;">
+  and an approximation error. <br/>If the estimator is unbiased e.g. <d-math>\mathbf{E}[\text{error}(w)] = 0</d-math>
+</figcaption>
+</div>
+</figure>
+
+<figure id="iteratespluserror" style="width:610px; height:80px; display:block; margin-left:auto; margin-right:auto; position:relative">
+<div style="position:relative; top:-35px">
+<span style="position:absolute; left:0px; top:0px">
+<d-math block="">    \left(\begin{array}{c}
+  y_{i}^{k}\\
+  x_{i}^{k}
+  \end{array}\right)</d-math>
+</span>
+<figcaption style="position:absolute; left:00px; top:95px; width:120px;">
+  the noisy iterates are a sum of
+  </figcaption>
+<span style="position:absolute; left:120px; top:10px">
+<d-math block="">=</d-math>
+</span>
+<span style="position:absolute; left:170px; top:0px">
+<d-math block="">R^{k}\left(\begin{array}{c}
+  y_{i}^{0}\\
+  x_{i}^{0}
+  \end{array}\right)</d-math>
+</span>
+<figcaption style="position:absolute; left:170px; top:95px;width:200px;">
+  the noiseless, deterministic iterates and
+  </figcaption>
+<span style="position:absolute; left:320px; top:10px">
+<d-math block="">+</d-math>
+</span>
+<span style="position:absolute; left:375px; top:-10px">
+<d-math block="">\epsilon^k_i \sum_{j=1}^{k}R^{k-j}\left(\begin{array}{c}
+1\\
+-\alpha
+\end{array}\right)</d-math>
+</span>
+<figcaption style="position:absolute; left:375px; top:95px;width:200px;">
+  a decaying sum of the errors, where <d-math>\epsilon^k = Q \cdot \text{error}(w^k)</d-math>.
+  </figcaption>
+</div>
+</figure>
+
+<figure>
+<d-figure id="stochastic" style="position:relative; width:920px; height:460px">
+<figcaption style="position:absolute; text-align:left; top:30px; left:135px; width:280px; height:120px">We decompose the expected value of the objective value <d-math>\mathbf{E} f(w) - f(w^\star)</d-math> into a deterministic part <svg style="position:relative; top:2px; width:3px; height:14px; background:#e0ecf4"></svg> and a stochastic part <svg style="position:relative; top:2px; width:3px; height:14px; background:#9ebcda"></svg>. </figcaption>
+<figcaption style="position:absolute; text-align:left; top:210px; left:12px; width:116px; height:120px"> <span style="font-size:15px"><d-math>\mathbf{E} f(w) - f(w^\star) </d-math></span></figcaption>
+<figcaption style="position:absolute; text-align:right; top:240px; left:12px; width:116px; height:120px">Các chấm đen nhỏ là một lần chạy gradient ngẫu nhiên.</figcaption>
+<div class="figtext" style="position:absolute; left:705px; top:11px">Cỡ bước α = </div>
+<div class="figtext" style="position:absolute; left:464px; top:30px">Momentum β = </div>
+<figcaption style="position:absolute; text-align:left; top:400px; left:135px; width:640px; height:60px">Tối ưu hóa có hai pha: lúc đầu gradient lớn hơn nhiễu nên momentum còn hữu ích; về sau nhiễu lấn át gradient và momentum kém hiệu quả hơn.</figcaption>
+<div id="sliderStep2DD" style="position:absolute; left:550px; width:250px; height:100px; top:10px"></div>
+<div id="stochasticgd" style="position:relative; left:15px"></div>
+</d-figure>
+</figure>
+<script src="assets/stochastic_milestones.js"></script>
+<script>
+    document.querySelector("#stochastic").addEventListener("ready", function() {
+      var graphDiv = d3.select("#stochasticgd")
+        .style("width",  920 + "px")
+        .style("height", 300 + "px")
+        .style("top", "170px")
+        .style("position", "relative")
+        .style("margin-left", "auto")
+        .style("margin-right", "auto")
+        .attr("width", 920)
+        .attr("height", 500);
+
+      var svg = graphDiv.append("svg").attr("width", 940).attr("height", 500);
+
+      var update = renderStochasticMilestones(svg, function() {})
+      var slidera = slider2D(d3.select("#sliderStep2DD"), function(x,y) { update(x,y) }, 1, 100)
+      slidera(0.5,0.5);
+    });
+  </script>
+
+<!-- <hr> -->
+<h2>Đi Tiếp Và Đi Xuống</h2>
+
+
+<script>
+(function localizeGeneratedDistillLabels() {
+  var labels = {
+    'AUTHORS': 'TÁC GIẢ',
+    'AFFILIATIONS': 'ĐƠN VỊ',
+    'PUBLISHED': 'XUẤT BẢN',
+    'Not published yet.': 'Chưa xuất bản.',
+    'DOI': 'DOI',
+    'No DOI yet.': 'Chưa có DOI.'
+  };
+  function apply() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var value = node.nodeValue.trim();
+      if (labels[value]) node.nodeValue = node.nodeValue.replace(value, labels[value]);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', apply);
+  window.addEventListener('load', apply);
+  setTimeout(apply, 500);
+  setTimeout(apply, 1500);
+})();
+</script>
+</d-article>
+<d-appendix>
+<d-acknowledgements>
+<h3>Lời Cảm Ơn</h3>
+<p>
+    I am deeply indebted to the editorial contributions of Shan Carter and Chris Olah, without which this article would be greatly impoverished. Shan Carter provided complete redesigns of many of my original interactive widgets, a visual coherence for all the figures, and valuable optimizations to the page's performance. Chris Olah provided impeccable editorial feedback at all levels of detail and abstraction - from the structure of the content, to the alignment of equations.
+    </p>
+<p>
+    I am also grateful to Michael Nielsen for providing the title of this article, which really tied the article together. Marcos Ginestra provided editorial input for the earliest drafts of this article, and spiritual encouragement when I needed it the most. And my gratitude extends to my reviewers, Matt Hoffman and Anonymous Reviewer B for their astute observations and criticism. I would like to thank Reviewer B, in particular, for pointing out two non-trivial errors in the original manuscript (discussion <a href="https://github.com/distillpub/post--momentum/issues/34">here</a>). The contour plotting library for the hero visualization is the joint work of Ben Frederickson, Jeff Heer and Mike Bostock.
+    </p>
+<p>
+    Many thanks to the numerous pull requests and issues filed on github. Thanks in particular, to Osemwaro Pedro for spotting an off by one error in one of the equations. And also to Dan Schmidt who did an editing pass over the whole project, correcting numerous typographical and grammatical errors.
+    </p>
+<h3>Thảo Luận Và Phản Biện</h3>
+<p>
+<a href="https://github.com/distillpub/post--momentum/issues/29">Reviewer A - Matt Hoffman</a><br/>
+<a href="https://github.com/distillpub/post--momentum/issues/34">Reviewer B - Anonymous</a><br/>
+<a href="https://github.com/distillpub/post--momentum/issues/51">Discussion with User derifatives</a>
+</p>
+</d-acknowledgements>
+<d-footnote-list></d-footnote-list>
+<d-bibliography>
+<script type="text/bibtex">
+    @article{o2015adaptive,
+      title={Adaptive restart for accelerated gradient schemes},
+      author={O’Donoghue, Brendan and Candes, Emmanuel},
+      journal={Foundations of computational mathematics},
+      volume={15},
+      number={3},
+      pages={715--732},
+      year={2015},
+      publisher={Springer},
+      url={https://arxiv.org/abs/1204.3982},
+      doi={10.1007/s10208-013-9150-3}
+    }
+
+    @article{flammarion2015averaging,
+      title={From averaging to acceleration, there is only a step-size},
+      author={Flammarion, Nicolas and Bach, Francis},
+      booktitle={Proceedings of the International Conference on Learning Theory (COLT)},
+      year={2015},
+      url={https://arxiv.org/abs/1504.01577}
+    }
+
+    @article{ioffe2015batch,
+      title={Batch normalization: Accelerating deep network training by reducing internal covariate shift},
+      author={Ioffe, Sergey and Szegedy, Christian},
+      journal={arXiv preprint arXiv:1502.03167},
+      year={2015},
+      url={https://arxiv.org/abs/1502.03167}
+    }
+
+    @article{duchi2011adaptive,
+      title={Adaptive subgradient methods for online learning and stochastic optimization},
+      author={Duchi, John and Hazan, Elad and Singer, Yoram},
+      journal={Journal of Machine Learning Research},
+      volume={12},
+      number={Jul},
+      pages={2121--2159},
+      year={2011},
+      url={http://jmlr.org/papers/v12/duchi11a.html}
+    }
+
+    @article{kingma2014adam,
+      title={Adam: A method for stochastic optimization},
+      author={Kingma, Diederik and Ba, Jimmy},
+      journal={arXiv preprint arXiv:1412.6980},
+      year={2014},
+      url={https://arxiv.org/abs/1412.6980}
+    }
+
+    @book{briggs2000multigrid,
+      title={A multigrid tutorial},
+      author={Briggs, William L and Henson, Van Emden and McCormick, Steve F},
+      year={2000},
+      publisher={SIAM},
+      doi={10.1137/1.9780898719505}
+    }
+
+    @article{su2014differential,
+      title={A differential equation for modeling Nesterov’s accelerated gradient method: Theory and insights},
+      author={Su, Weijie and Boyd, Stephen and Candes, Emmanuel},
+      booktitle={Advances in Neural Information Processing Systems},
+      pages={2510--2518},
+      year={2014},
+      url={https://arxiv.org/abs/1503.01243}
+    }
+
+    @article{polyak1964some,
+      title={Some methods of speeding up the convergence of iteration methods},
+      author={Polyak, Boris T},
+      journal={USSR Computational Mathematics and Mathematical Physics},
+      volume={4},
+      number={5},
+      pages={1--17},
+      year={1964},
+      publisher={Elsevier},
+      url={https://www.researchgate.net/profile/Boris_Polyak2/publication/243648538_Some_methods_of_speeding_up_the_convergence_of_iteration_methods/links/5666fa3808ae34c89a01fda1.pdf},
+      doi={10.1016/0041-5553(64)90137-5}
+    }
+
+    @article{flammarion2015averaging,
+      title={From Averaging to Acceleration, There is Only a Step-size.},
+      author={Flammarion, Nicolas and Bach, Francis R},
+      booktitle={COLT},
+      pages={658--695},
+      year={2015},
+      url={https://arxiv.org/abs/1504.01577}
+    }
+
+    @article{williamsnthpower,
+      title={The Nth Power of a 2x2 Matrix.},
+      author={Williams, Kenneth},
+      journal={Mathematics Magazine},
+      volume={65},
+      number={5},
+      pages={336},
+      year={1992},
+      publisher={MAA},
+      url={http://people.math.carleton.ca/~williams/papers/pdf/175.pdf},
+      doi={10.2307/2691246}
+    }
+
+    @article{hardtzen,
+      title={The Zen of Gradient Descent},
+      author={Hardt, Moritz},
+      year={2013},
+      url={http://blog.mrtz.org/2013/09/07/the-zen-of-gradient-descent.html}
+    }
+
+    @book{nesterov2013introductory,
+      title={Introductory lectures on convex optimization: A basic course},
+      author={Nesterov, Yurii},
+      volume={87},
+      year={2013},
+      publisher={Springer Science \& Business Media},
+      doi={10.1007/978-1-4419-8853-9}
+    }
+
+    @article{rutishauser1959theory,
+      title={Theory of gradient methods},
+      author={Rutishauser, Heinz},
+      booktitle={Refined iterative methods for computation of the solution and the eigenvalues of self-adjoint boundary value problems},
+      pages={24--49},
+      year={1959},
+      publisher={Springer},
+      doi={10.1007/978-3-0348-7224-9_2}
+    }
+
+    @article{bubeck2015geometric,
+      title={A geometric alternative to Nesterov's accelerated gradient descent},
+      author={Bubeck, S{\'e}bastien and Lee, Yin Tat and Singh, Mohit},
+      journal={arXiv preprint arXiv:1506.08187},
+      year={2015},
+      url={https://arxiv.org/pdf/1506.08187.pdf}
+    }
+
+    @article{drusvyatskiy2016optimal,
+      title={An optimal first order method based on optimal quadratic averaging},
+      author={Drusvyatskiy, Dmitriy and Fazel, Maryam and Roy, Scott},
+      journal={arXiv preprint arXiv:1604.06543},
+      year={2016},
+      url={https://arxiv.org/pdf/1604.06543.pdf}
+    }
+
+    @article{allen2014linear,
+      title={Linear coupling: An ultimate unification of gradient and mirror descent},
+      author={Allen-Zhu, Zeyuan and Orecchia, Lorenzo},
+      journal={arXiv preprint arXiv:1407.1537},
+      year={2014},
+      url={https://arxiv.org/pdf/1407.1537.pdf}
+    }
+
+    @article{nesterov2008accelerating,
+      title={Accelerating the cubic regularization of Newton’s method on convex problems},
+      author={Nesterov, Yu},
+      journal={Mathematical Programming},
+      volume={112},
+      number={1},
+      pages={159--181},
+      year={2008},
+      publisher={Springer},
+      doi={10.1007/s10107-006-0089-x},
+      url={http://folk.uib.no/ssu029/Pdf_file/Nesterov08.pdf}
+    }
+
+    @article{qian1999momentum,
+      title={On the momentum term in gradient descent learning algorithms},
+      author={Qian, Ning},
+      journal={Neural networks},
+      volume={12},
+      number={1},
+      pages={145--151},
+      year={1999},
+      publisher={Elsevier},
+      doi={10.1016/s0893-6080(98)00116-6},
+      url={https://pdfs.semanticscholar.org/735d/4220d5579cc6afe956d9f6ea501a96ae99e2.pdf}
+    }
+
+    @article{amari1998natural,
+      title={Natural gradient works efficiently in learning},
+      author={Amari, Shun-Ichi},
+      journal={Neural computation},
+      volume={10},
+      number={2},
+      pages={251--276},
+      year={1998},
+      publisher={MIT Press},
+      doi={10.1162/089976698300017746},
+      url={http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.452.7280&rep=rep1&type=pdf}
+    }
+
+    @inproceedings{wiesler2011convergence,
+      title={A convergence analysis of log-linear training},
+      author={Wiesler, Simon and Ney, Hermann},
+      booktitle={Advances in Neural Information Processing Systems},
+      pages={657--665},
+      year={2011},
+      url={http://papers.nips.cc/paper/4421-a-convergence-analysis-of-log-linear-training.pdf}
+    }
+
+    @article{sutskever2013importance,
+      title={On the importance of initialization and momentum in deep learning.},
+      author={Sutskever, Ilya and Martens, James and Dahl, George E and Hinton, Geoffrey E},
+      journal={ICML (3)},
+      volume={28},
+      pages={1139--1147},
+      year={2013},
+      url={http://www.jmlr.org/proceedings/papers/v28/sutskever13.pdf}
+    }
+
+
+    @article{hintonNIPS,
+      title={Deep Learning, NIPS'2015 Tutorial},
+      author={Hinton, Geoff and Bengio, Yoshua and LeCun, Yann},
+      year={2015},
+      url={http://www.iro.umontreal.ca/~bengioy/talks/DL-Tutorial-NIPS2015.pdf}
+    }
+
+    @article{zhang2016understanding,
+      title={Understanding deep learning requires rethinking generalization},
+      author={Zhang, Chiyuan and Bengio, Samy and Hardt, Moritz and Recht, Benjamin and Vinyals, Oriol},
+      journal={arXiv preprint arXiv:1611.03530},
+      year={2016},
+      url={https://arxiv.org/abs/1611.03530}
+    }
+
+    @article{lessard2016analysis,
+      title={Analysis and design of optimization algorithms via integral quadratic constraints},
+      author={Lessard, Laurent and Recht, Benjamin and Packard, Andrew},
+      journal={SIAM Journal on Optimization},
+      volume={26},
+      number={1},
+      pages={57--95},
+      year={2016},
+      publisher={SIAM},
+      url={https://arxiv.org/abs/1408.3595}
+    }
+
+    </script>
+</d-bibliography>
+<distill-appendix></distill-appendix>
+</d-appendix>
